@@ -1,107 +1,292 @@
-
-<html>
-
+<!DOCTYPE html>
+<html lang="es">
 <head>
-<meta http-equiv="content-type" content="text/html; charset=UTF-8" >
-<meta http-equiv="Content-Language" content="es">
-<title>Todo Casas del Monte</title>
-<meta name="generator" content="Bluefish 2.2.15" >
-<meta name="ProgId" content="FrontPage.Editor.Document">
-<meta name="Microsoft Theme" content="none">
-<meta name="Microsoft Border" content="none">
-<base target="_self">
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Language" content="es">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo Casas del Monte</title>
+  <meta name="generator" content="Bluefish 2.2.15" >
+  <base target="_self">
+  <style>
+    :root {
+      --bg-overlay: rgba(255, 255, 255, 0.72);
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --title-color: #800000;
+      --accent-color: #b800b8;
+      --highlight-border: #ffff00;
+      --shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Calligraph421 BT", Georgia, "Times New Roman", serif;
+      background-image: url("fondo%20casasdelmonte.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--accent-color);
+    }
+
+    .page-wrapper {
+      min-height: 100vh;
+      background: var(--bg-overlay);
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      color: var(--title-color);
+      font-family: "Academy Engraved LET", Georgia, "Times New Roman", serif;
+      font-weight: bold;
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      line-height: 1.15;
+    }
+
+    /* Sustitución moderna y accesible para <marquee> */
+    .banner-ticker {
+      overflow: hidden;
+      white-space: nowrap;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(128, 0, 0, 0.2);
+      padding: 8px 12px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .banner-ticker__text {
+      display: inline-block;
+      padding-left: 100%;
+      font-family: "Flat Brush", "Trebuchet MS", sans-serif;
+      font-weight: bold;
+      font-size: clamp(1rem, 3.5vw, 1.25rem);
+      color: #ff00ff;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+      animation: desplazamiento 14s linear infinite;
+    }
+
+    .banner-ticker:hover .banner-ticker__text {
+      animation-play-state: paused;
+    }
+
+    @keyframes desplazamiento {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+
+    /* Cuadrícula adaptable: 1 columna en móvil pequeño, 2 en móvil/tablet, 4 en escritorio */
+    .grid-secciones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+    }
+
+    @media (min-width: 820px) {
+      .grid-secciones {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+    }
+
+    .tarjeta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+      border: 2px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tarjeta:hover,
+    .tarjeta:focus-visible {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      border-color: var(--title-color);
+      outline: none;
+    }
+
+    .tarjeta--destacada {
+      border-style: outset;
+      border-color: var(--highlight-border);
+    }
+
+    .tarjeta__imagen-wrap {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #e9e4dc;
+    }
+
+    .tarjeta__imagen-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Mantiene el formato vertical en escritorio para las fotos altas originales */
+    @media (min-width: 820px) {
+      .tarjeta--vertical .tarjeta__imagen-wrap {
+        aspect-ratio: 2 / 3;
+      }
+    }
+
+    .tarjeta__titulo {
+      margin-top: 10px;
+      font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+      font-weight: 600;
+      color: var(--accent-color);
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .banner-ticker__text {
+        animation: none;
+        padding-left: 0;
+        display: block;
+        white-space: normal;
+      }
+      .tarjeta {
+        transition: none;
+      }
+    }
+  </style>
 </head>
-<style>
-        a {
-            text-decoration: none;
-        }
-    </style>
-<body background="fondo%20casasdelmonte.jpg">
-<table border="1" width="100%" id="table1" style="border-width: 0px">
-	<tr>
-		<td style="border-style: none; border-width: medium">
-<p style="position: relative !important; " align="center">&nbsp;</p>
-<p style="position: relative !important; " align="center"><b>
-<font color="#800000" face="Academy Engraved LET" size="7">Bienvenidos a Casas 
-del Monte</font></b></p>
-<p align="center"><font size="4" color="#FF00FF">
-<marquee style="font-family: Flat Brush; font-weight: bold; font-size: 14 pt" scrollamount="10">Entre
-y disfrute de la vida rural y natural</marquee></font></p>
-  <center>
-  <table border="0" height="212" cellspacing="0" cellpadding="0" id="table2">
-    <tr>
-      <td height="126" align="center"><a href="HISTORIA.HTM"><font face="Calligraph421 BT" size="2" color="#800000">
-		<img border="0" src="images/mapa_de_las_mancomunidades.jpg" width="180" height="120" alt="LOCALIZACIÓN"></font></a></a></td>
-      <td height="120" align="center"><font face="Calligraph421 BT" size="2" color="#800000">
-		<a target="_self" href="historia1.htm"><img border="0" src="images/pila_tumba.jpg" width="180" height="120" alt="HISTORIA"></a></font></a></td>
-      <td height="120" align="center"><a href="FIESTAS%20Y%20TRADICIONES.htm"><font face="Calligraph421 BT" size="2" color="#800000"><img border="0" src="images/caballos_en_el_campo_de_futbol.jpg" width="180" height="120" alt="FIESTAS Y TRADICIONES"></font></a></td>
-      <td height="126" align="center"><a href="EMPRESAS.htm"><font face="Calligraph421 BT" size="2" color="#800000"><img border="0" src="images/deposito_19.jpg" width="180" height="120" alt="EMPRESAS"></font></a></td>
-    </tr>
-    <tr>
-      <td height="41" align="center">
-        <p align="center"><font face="Calligraph421 BT" color="#FF00FF">
-		Localización</font></td>
-  </center>
-      <td height="35" align="center">
-      <p align="center"><font face="Calligraph421 BT" size="2" color="#FF00FF">&nbsp;&nbsp; </font>
-      <font face="Calligraph421 BT" color="#FF00FF">&nbsp;Historia</font></td>
-      <td height="35" align="center">
-      <font face="Calligraph421 BT" color="#FF00FF">Fiestas y tradiciones</font></td>
-      <td height="41" align="center">
-      <font face="Calligraph421 BT" color="#FF00FF">Empresas</font></td>
-    </tr>
-  <center>
-    <tr>
-      <td height="93" align="center"><a href="ARTESANIA.htm"><font face="Calligraph421 BT" size="2" color="#800000"><img border="0" src="images/sillas_de_adrian.jpg" width="180" height="120" alt="ARTESANÍA"></font></a></td>
-      <td height="214" rowspan="3" align="center"><a href="SERVICIOS.htm"><font face="Calligraph421 BT" size="2" color="#800000"><img border="0" src="images/plaza_sergio.jpg" width="178" height="276" alt="SERVICIOS"></font></a></td>
-      <td height="214" rowspan="3" align="center"><a href="ATRACTIVOS%20TURISTICOS.htm"><font face="Calligraph421 BT" size="2" color="#800000"><img border="0" src="images/eduardo.jpg" width="179" height="277" alt="CON QUE DISFRUTAR"></font></a></td>
-      <td height="122" align="center"><a href="CUATRO%20ESTACIONES.htm"><font face="Calligraph421 BT" size="2" color="#800000"><img border="0" src="images/cabrera_nevada.jpg" width="180" height="120" alt="INVIERNO"></font></a></td>
-    </tr>
-    <tr>
-      <td height="36" align="center">
-      <font face="Calligraph421 BT" color="#FF00FF">Artesanía</font></td>
-      <td height="37" align="center">
-      <font face="Calligraph421 BT" color="#FF00FF">Invierno</font></td>
-    </tr>
-    <tr>
-      <td height="117" align="center"><a href="TURISMO.htm"><font face="Calligraph421 BT" size="2" color="#800000"><img border="0" src="images/piscina_con_chiringuito_loli.jpg" width="180" height="120" alt="TURISMO"></font></a></td>
-      <td height="117" align="center"><a href="RECURSOS%20NATURALES.htm"><font face="Calligraph421 BT" size="2" color="#800000"><img border="0" src="images/violetas.jpg" width="180" height="120" alt="NATURALEZA"></font></a></td>
-    </tr>
-    <tr>
-      <td height="14" align="center">
-      <font face="Calligraph421 BT" color="#FF00FF">Turismo</font></td>
-      <td height="42" align="center">
-      <font face="Calligraph421 BT" color="#FF00FF">Servicios</font></td>
-      <td height="42" align="center">
-      <font face="Calligraph421 BT" color="#FF00FF">Con que disfrutar</font></td>
-      <td height="14" align="center">
-      <font face="Calligraph421 BT" color="#FF00FF">Naturaleza</font></td>
-    </tr>
-    <tr>
-      <td height="98" align="center"><a href="ALOJAMIENTOS.htm" style="border-style: outset; border-color: #FFFF00"><font face="Calligraph421 BT" size="2" color="#800000"><img border="0" src="images/albergue.jpg" width="180" height="120" alt="ALOJAMIENTOS"></font></a></td>
-      <td height="121" align="center"><a href="CUATRO%20ESTACIONES.htm"><font face="Calligraph421 BT" size="2" color="#800000"><img border="0" src="images/otono.jpg" width="180" height="120" alt="OTOÑO"></font></a></td>
-      <td height="121" align="center"><a href="CUATRO%20ESTACIONES.htm"><font face="Calligraph421 BT" size="2" color="#800000"><img border="0" src="images/cerezos_en_flor.jpg" width="180" height="120" alt="PRIMAVERA"></font></a></td>
-      <td height="127" align="center"><a href="CUATRO%20ESTACIONES.htm"><font face="Calligraph421 BT" size="2" color="#800000"><img border="0" src="images/prado_chopo_ade.jpg" width="180" height="120" alt="LAS CUATRO ESTACIONES"></font></a></td>
-    </tr>
-    <tr>
-      <td height="42" align="center">
-      <font face="Calligraph421 BT" color="#FF00FF">Alojamiento</font></td>
-      <td height="37" align="center">
-      <font face="Calligraph421 BT" color="#FF00FF">Otoño</font></td>
-      <td height="37" align="center">
-      <font face="Calligraph421 BT" color="#FF00FF">Primavera</font></td>
-      <td height="43" align="center">
-      <font face="Calligraph421 BT" color="#FF00FF">Cuatro</font><font face="Calligraph421 BT" size="2" color="#FF00FF"> </font>
-      <font face="Calligraph421 BT" color="#FF00FF">estaciones</font></td>
-    </tr>
-  </table>
-  </center>
-<p>&nbsp;</p>
+<body>
+  <div class="page-wrapper">
+    <div class="container">
+      <header>
+        <h1>Bienvenidos a Casas del Monte</h1>
+        <div class="banner-ticker" aria-label="Mensaje de bienvenida">
+          <span class="banner-ticker__text">Entre y disfrute de la vida rural y natural</span>
+        </div>
+      </header>
 
-		<p>&nbsp;</td>
-	</tr>
-</table>
+      <main class="grid-secciones">
+        <a class="tarjeta" href="HISTORIA.HTM">
+          <span class="tarjeta__imagen-wrap">
+            <img src="images/mapa_de_las_mancomunidades.jpg" alt="LOCALIZACIÓN">
+          </span>
+          <span class="tarjeta__titulo">Localización</span>
+        </a>
 
+        <a class="tarjeta" href="historia1.htm">
+          <span class="tarjeta__imagen-wrap">
+            <img src="images/pila_tumba.jpg" alt="HISTORIA">
+          </span>
+          <span class="tarjeta__titulo">Historia</span>
+        </a>
+
+        <a class="tarjeta" href="FIESTAS%20Y%20TRADICIONES.htm">
+          <span class="tarjeta__imagen-wrap">
+            <img src="images/caballos_en_el_campo_de_futbol.jpg" alt="FIESTAS Y TRADICIONES">
+          </span>
+          <span class="tarjeta__titulo">Fiestas y tradiciones</span>
+        </a>
+
+        <a class="tarjeta" href="EMPRESAS.htm">
+          <span class="tarjeta__imagen-wrap">
+            <img src="images/deposito_19.jpg" alt="EMPRESAS">
+          </span>
+          <span class="tarjeta__titulo">Empresas</span>
+        </a>
+
+        <a class="tarjeta" href="ARTESANIA.htm">
+          <span class="tarjeta__imagen-wrap">
+            <img src="images/sillas_de_adrian.jpg" alt="ARTESANÍA">
+          </span>
+          <span class="tarjeta__titulo">Artesanía</span>
+        </a>
+
+        <a class="tarjeta tarjeta--vertical" href="SERVICIOS.htm">
+          <span class="tarjeta__imagen-wrap">
+            <img src="images/plaza_sergio.jpg" alt="SERVICIOS">
+          </span>
+          <span class="tarjeta__titulo">Servicios</span>
+        </a>
+
+        <a class="tarjeta tarjeta--vertical" href="ATRACTIVOS%20TURISTICOS.htm">
+          <span class="tarjeta__imagen-wrap">
+            <img src="images/eduardo.jpg" alt="CON QUE DISFRUTAR">
+          </span>
+          <span class="tarjeta__titulo">Con que disfrutar</span>
+        </a>
+
+        <a class="tarjeta" href="CUATRO%20ESTACIONES.htm">
+          <span class="tarjeta__imagen-wrap">
+            <img src="images/cabrera_nevada.jpg" alt="INVIERNO">
+          </span>
+          <span class="tarjeta__titulo">Invierno</span>
+        </a>
+
+        <a class="tarjeta" href="TURISMO.htm">
+          <span class="tarjeta__imagen-wrap">
+            <img src="images/piscina_con_chiringuito_loli.jpg" alt="TURISMO">
+          </span>
+          <span class="tarjeta__titulo">Turismo</span>
+        </a>
+
+        <a class="tarjeta" href="RECURSOS%20NATURALES.htm">
+          <span class="tarjeta__imagen-wrap">
+            <img src="images/violetas.jpg" alt="NATURALEZA">
+          </span>
+          <span class="tarjeta__titulo">Naturaleza</span>
+        </a>
+
+        <a class="tarjeta tarjeta--destacada" href="ALOJAMIENTOS.htm">
+          <span class="tarjeta__imagen-wrap">
+            <img src="images/albergue.jpg" alt="ALOJAMIENTOS">
+          </span>
+          <span class="tarjeta__titulo">Alojamiento</span>
+        </a>
+
+        <a class="tarjeta" href="CUATRO%20ESTACIONES.htm">
+          <span class="tarjeta__imagen-wrap">
+            <img src="images/otono.jpg" alt="OTOÑO">
+          </span>
+          <span class="tarjeta__titulo">Otoño</span>
+        </a>
+
+        <a class="tarjeta" href="CUATRO%20ESTACIONES.htm">
+          <span class="tarjeta__imagen-wrap">
+            <img src="images/cerezos_en_flor.jpg" alt="PRIMAVERA">
+          </span>
+          <span class="tarjeta__titulo">Primavera</span>
+        </a>
+
+        <a class="tarjeta" href="CUATRO%20ESTACIONES.htm">
+          <span class="tarjeta__imagen-wrap">
+            <img src="images/prado_chopo_ade.jpg" alt="LAS CUATRO ESTACIONES">
+          </span>
+          <span class="tarjeta__titulo">Cuatro estaciones</span>
+        </a>
+      </main>
+    </div>
+  </div>
 </body>
-
 </html>
