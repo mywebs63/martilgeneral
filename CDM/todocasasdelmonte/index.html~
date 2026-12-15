@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Language" content="es">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Todo Casas del Monte</title>
+  <meta name="keywords" content="Muebles, Casas del Monte, La Ondina del Madrigal, Mártil, Extremadura, Cáceres, Ambroz">
+  <meta name="description" content="Casas del Monte, martil">
+  <meta name="generator" content="Bluefish 2.2.15" >
+  <base target="_self">
+  <style>
+    body {
+      margin: 0;
+      font-family: Verdana, sans-serif;
+      background: url('fondo casasdelmonte.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #000080;
+    }
+    a {
+      text-decoration: none;
+      color: #FF0000;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      background-color: rgba(255, 255, 255, 0.8);
+      flex-wrap: wrap;
+    }
+    header img.escudo {
+      width: 120px;
+      height: auto;
+      margin-right: 15px;
+    }
+    header .banner img {
+      width: 100%;
+      max-width: 516px;
+      height: auto;
+    }
+    h1 {
+      font-size: 2rem;
+      color: #000080;
+      margin: 10px 0 0 0;
+      flex-basis: 100%;
+    }
+    .links {
+      text-align: center;
+      margin: 20px 0;
+      background-color: #000;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .links a {
+      color: #FF0000;
+      font-size: 1.5rem;
+      background-color: #000;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .links a img {
+      width: 70px;
+      height: auto;
+    }
+    iframe {
+      width: 100%;
+      height: 5000px;
+      border: none;
+      display: block;
+      margin: 0 auto;
+    }
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: center;
+      }
+      header img.escudo {
+        margin-bottom: 10px;
+        margin-right: 0;
+        width: 80px;
+      }
+      .links {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .links a {
+        font-size: 1.2rem;
+        justify-content: center;
+      }
+      .links a img {
+        width: 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="Escudo Casasdelmonte peque.jpg" alt="Escudo Casas del Monte" class="escudo">
+  <div class="banner">
+    <img src="images/Diapositiva1.GIF" alt="Banner Casas del Monte">
+  </div>
+  <h1>Casas del Monte</h1>
+</header>
+
+<nav class="links">
+  <a href="https://ondinamadrigal.pages.dev/" target="_blank" rel="noopener">
+    <img src="sello ondina.jpg" alt="Sello Ondina">
+    La Ondina del Madrigal
+  </a>
+  <a href="https://martilgeneral.pages.dev" target="_blank" rel="noopener">
+    Muebles Mártil
+  </a>
+</nav>
+
+<main>
+  <iframe name="I2" src="todocasas.html" scrolling="no" aria-label="Contenido de Todo Casas del Monte">
+    Su navegador no soporta frames.
+  </iframe>
+</main>
+
+</body>
+</html>
