@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Language" content="es">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HISTORIA — Casas del Monte</title>
+  <style>
+    :root {
+      --bg-page: #ffffcc;
+      --bg-card: #fffef0;
+      --text-main: #1f1b18;
+      --accent: #800000;
+      --link: #993300;
+      --link-visited: #cc3300;
+      --link-hover: #ff6633;
+      --border-soft: #d6c89c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Book Antiqua", Palatino, "Palatino Linotype", "Times New Roman", Georgia, serif;
+      font-size: clamp(1rem, 0.95rem + 0.35vw, 1.15rem);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    a:visited {
+      color: var(--link-visited);
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: var(--link-hover);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1rem clamp(0.85rem, 3vw, 2rem) 3rem;
+    }
+
+    /* Cabecera y navegación */
+    .site-header {
+      text-align: center;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--border-soft);
+      margin-bottom: 1.5rem;
+    }
+
+    .site-banner {
+      display: block;
+      max-width: 100%;
+      width: min(600px, 100%);
+      height: auto;
+      margin: 0 auto 0.75rem;
+    }
+
+    .site-title {
+      margin: 0.25rem 0 0;
+      font-size: clamp(1.5rem, 4vw, 2.25rem);
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .legacy-menu {
+      margin-top: 0.75rem;
+      overflow-x: auto;
+    }
+
+    .legacy-menu img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Índice de secciones */
+    .toc {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .toc-title {
+      margin: 0 0 0.6rem;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+
+    .toc-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.35rem 1rem;
+    }
+
+    .toc-list a {
+      display: inline-block;
+      padding: 0.2rem 0;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .toc-list a:hover,
+    .toc-list a:focus-visible {
+      text-decoration: underline;
+      color: var(--link-hover);
+    }
+
+    /* Relatos históricos */
+    .history-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .history-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 1.1rem 1.25rem;
+      overflow: hidden;
+    }
+
+    .history-item p {
+      margin: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .media-float-right,
+    .media-float-left {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border: 3px solid var(--accent);
+      border-radius: 4px;
+      margin: 0.75rem auto;
+    }
+
+    /* Tabla de apellidos */
+    .surnames-section {
+      margin: 2rem 0;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      background-color: var(--bg-card);
+    }
+
+    table.surnames-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    table.surnames-table th,
+    table.surnames-table td {
+      padding: 0.45rem 0.75rem;
+      text-align: center;
+      border-bottom: 1px solid #eadfae;
+    }
+
+    table.surnames-table th {
+      background-color: #f6eec6;
+      border-bottom: 2px solid var(--border-soft);
+    }
+
+    table.surnames-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* En pantallas medianas y grandes recuperamos el ajuste lateral de imágenes */
+    @media (min-width: 640px) {
+      .media-float-right {
+        float: right;
+        max-width: 260px;
+        margin: 0.25rem 0 0.75rem 1.25rem;
+      }
+
+      .media-float-left {
+        float: left;
+        max-width: 280px;
+        margin: 0.25rem 1.25rem 0.75rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <img
+        class="site-banner"
+        src="_derived/historia1.htm_cmp_expeditn110_bnr.gif"
+        width="600"
+        height="60"
+        alt="HISTORIA"
+      >
+      <h1 class="site-title">HISTORIA</h1>
+
+      <div class="legacy-menu">
+        <script src="xaramenu.js"></script>
+        <script Webstyle4 src="Xara/las_estaciones.js"></script>
+        <noscript>
+          <img src="Xara/LAS_ESTACIONES.gif?0064E6CF" alt="Menú de navegación">
+        </noscript>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="Índice histórico">
+      <h2 class="toc-title">Etapas y apartados</h2>
+      <ol class="toc-list">
+        <li><a href="#vettones">Vettones</a></li>
+        <li><a href="#romanos">Romanos</a></li>
+        <li><a href="#visigodos">Visigodos</a></li>
+        <li><a href="#musulmanes">Musulmanes</a></li>
+        <li><a href="#cristianos">Cristianos</a></li>
+        <li><a href="#evolucion">Evolución</a></li>
+        <li><a href="#apellidos">Apellidos</a></li>
+        <li><a href="#siglo-xviii">Siglo XVIII</a></li>
+        <li><a href="#siglo-xix">Siglo XIX</a></li>
+        <li><a href="#siglo-xx">Siglo XX</a></li>
+      </ol>
+    </nav>
+
+    <main>
+      <ul class="history-list">
+        <li id="vettones" class="history-item">
+          <p>
+            La historia de Casas del Monte no se comprende sin antes dedicarle unas
+            palabras a todos aquellos pueblos que pasaron por aquí y que dejaron
+            sus huellas en muchos lugares de los alrededores de la localidad.
+            Para comenzar decir que los primeros que habitaron estas tierras, y que
+            dejaron constancia de ello, fueron los Vettones. Es un pueblo bélico
+            por naturaleza cuya vida depende principalmente de los rebaños de
+            ganado, de ahí que sus esculturas más famosas eran dedicadas
+            precisamente a los verracos (toro de Segura).
+          </p>
+        </li>
+
+        <li id="romanos" class="history-item">
+          <p>
+            <img
+              class="media-float-right"
+              src="images/piedras_labradas.jpg"
+              width="250"
+              height="184"
+              alt="Ruinas del templo romano en Piedras Labradas"
+            >
+            Posteriormente, después de mucho guerrear con los que aquí vivían,
+            llegó el pueblo Romano del que nos quedan bastantes restos de su
+            presencia como son los de la Granjuela, en la que se ha encontrado un
+            mausoleo octagonal del siglo IV al lado de las ruinas de la villa
+            romana. En Piedras Labradas, ya en término de Jarilla, hay restos de
+            lo que fue un templo romano, que los lugareños atribuyen a un
+            castillo que no se llegó a construir o una ermita.
+          </p>
+        </li>
+
+        <li id="visigodos" class="history-item">
+          <p>
+            <img
+              class="media-float-left"
+              src="images/tumba_carlos.jpg"
+              width="250"
+              height="157"
+              alt="Tumba del siglo V-VI o del medievo"
+            >
+            Una vez Roma cayó en manos de los bárbaros, llegaron a estas lindes
+            los visigodos, pueblo que no aportó nada comparado con Roma, y si
+            pasaron por aquí no han dejado huellas que lo demuestren.
+          </p>
+        </li>
+
+        <li id="musulmanes" class="history-item">
+          <p>
+            Con la invasión musulmana en el 711 llegaron nuevos pobladores a la
+            Península, pero que por desgracia no se asentaron por esta zona. Si
+            estuvo por aquí el pueblo Bereber, pero este se caracterizaba por ser
+            nómada y por tanto no se crearon asentamientos de importancia. Quizás
+            Granadilla fue el único que fundaron.
+          </p>
+        </li>
+
+        <li id="cristianos" class="history-item">
+          <p>
+            Cuando Alfonso VIII fundó Plasencia, al volver hacia el norte, mandó
+            construir los asentamientos militares, en un principio, de la Oliva y
+            de Segura, formándose así el primer núcleo poblado cercano a lo que es
+            hoy Casas del Monte, sin duda fueron gentes de este vecino lugar y
+            otros llegados de pueblos cercanos los que se establecieron por
+            primera vez en lo que es hoy el pueblo. Según la tradición oral los
+            primeros que se asentaron fueron unos vaqueros de La Garganta, que
+            construyeron unas cabañas situadas en el Barrio Hondón de hoy en día.
+          </p>
+        </li>
+
+        <li id="evolucion" class="history-item">
+          <p>
+            <img
+              class="media-float-left"
+              src="images/torre_desde_atras_don_hipolito.jpg"
+              width="310"
+              height="436"
+              alt="Torre de la iglesia antes de ser renovada"
+            >
+            Poco a poco se fueron incorporando más habitantes al pueblo,
+            seguramente de los pueblos de alrededor (Segura, Gargantilla,
+            Jarilla...) y también por qué no de los pastores que continuamente
+            pasaban por el cordel y que optaron por establecerse aquí. Estamos
+            hablando de aproximadamente, entre 1450 y 1490, la fecha de
+            fundación de Casas del Monte, concretar es imposible hoy por hoy. Si
+            podemos decir que en 1580 se construyó la iglesia sobre lo que
+            anteriormente era una ermita dedicada a los Mártires San Fabián y San
+            Sebastián. Los primeros registros bautismales se produjeron en 1619,
+            compartiendo libro con Segura. La población fue aumentando poco a poco
+            con nuevas incorporaciones de inmigrantes ahora procedentes de los
+            pueblos de los alrededores de Béjar.
+          </p>
+        </li>
+
+        <li id="apellidos" class="history-item">
+          <p>
+            Como curiosidad y por si a alguien le interesa, vamos a poner una
+            lista con la fecha en la que se bautizó el primero con un apellido
+            determinado, algunos se han perdido y otros no tienen que ver con los
+            actuales, pero si podemos decir que los más característicos son
+            totalmente fiables. El periodo va desde 1619 hasta 1778.
+          </p>
+        </li>
+      </ul>
+
+      <section class="surnames-section" aria-label="Primeros bautismos por apellido (1619-1778)">
+        <div class="table-wrap">
+          <table class="surnames-table">
+            <thead>
+              <tr>
+                <th scope="col">Apellido</th>
+                <th scope="col">Año</th>
+                <th scope="col">Apellido</th>
+                <th scope="col">Año</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Alonso</td><td>1693</td><td>Barroso</td><td>1718</td></tr>
+              <tr><td>Blanco</td><td>1626</td><td>Bueno</td><td>1739</td></tr>
+              <tr><td>Campo</td><td>1619</td><td>Castaño</td><td>1732</td></tr>
+              <tr><td>Chamorro</td><td>1701</td><td>Carrero</td><td>1716</td></tr>
+              <tr><td>Chapa</td><td>1769</td><td>Chorro</td><td>1670</td></tr>
+              <tr><td>Corrales</td><td>1708</td><td>Corredor</td><td>1716</td></tr>
+              <tr><td>Díaz</td><td>1756</td><td>Delgado</td><td>1625</td></tr>
+              <tr><td>Granado</td><td>1766</td><td>Freita</td><td>1704</td></tr>
+              <tr><td>García</td><td>1619</td><td>Gil</td><td>1626</td></tr>
+              <tr><td>Gómez</td><td>1646</td><td>González</td><td>1627</td></tr>
+              <tr><td>Hernández</td><td>1624</td><td>Lobero</td><td>1743</td></tr>
+              <tr><td>Leal</td><td>1769</td><td>Izquierdo</td><td>1749</td></tr>
+              <tr><td>Hoyo</td><td>1691</td><td>Lancha</td><td>1719</td></tr>
+              <tr><td>López</td><td>1685</td><td>Morales</td><td>1734</td></tr>
+              <tr><td>Matas</td><td>1758</td><td>Luengo</td><td>1726</td></tr>
+              <tr><td>Martín</td><td>1619</td><td>Muñoz</td><td>1619</td></tr>
+              <tr><td>Núñez</td><td>1720</td><td>Pascual</td><td>1710</td></tr>
+              <tr><td>Pantaleón</td><td>1777</td><td>Pérez</td><td>1619</td></tr>
+              <tr><td>Redondo</td><td>1732</td><td>Ramos</td><td>1665</td></tr>
+              <tr><td>Rojo</td><td>1626</td><td>Ruiz</td><td>1721</td></tr>
+              <tr><td>Sánchez</td><td>1619</td><td>Valle</td><td>1672</td></tr>
+              <tr><td>Villares</td><td>1758</td><td>Toribio</td><td>1758</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <ul class="history-list">
+        <li id="siglo-xviii" class="history-item">
+          <p>
+            En 1753 habitaban el pueblo 119 vecinos, lo que supone unas 500
+            personas, en 1791 ya había 160 subiendo la población hasta unas 640
+            almas. Vivían de la agricultura y de la ganadería, como prácticamente
+            toda España, en tierras del Rey de turno, o sea realengo. Las tierras
+            que explotaban eran la Dehesa de la Granjuela propiedad del Obispado
+            de Plasencia al que tenían que pagar los correspondientes diezmos. Esta
+            dehesa era pastada, sembrada de trigo, centeno, cebada y sobre todo
+            lino. Huertos alrededor del pueblo cuya propiedad era de los propios
+            vecinos de Casas del Monte, los cuales estaban sembrados de olivos,
+            nogales, morales, hortalizas en verano y toda clase de árboles
+            frutales, además de los prados para el ganado. La dehesa Boyal era
+            partible con los de Segura y correspondía a lo que hoy es la zona de
+            la Dehesa y Dehesa de Peña Alta. Queda todo el terreno
+            correspondiente a la sierra, del pueblo para arriba, perteneciente al
+            alfoz de Plasencia o tierras de esta ciudad, esto suponía que
+            cualquiera podía pastar en las sierras, no sólo los del pueblo.
+          </p>
+        </li>
+
+        <li id="siglo-xix" class="history-item">
+          <p>
+            <img
+              class="media-float-left"
+              src="images/escarpia.jpg"
+              width="204"
+              height="267"
+              alt="Castaño de la Escarpia, tiene 13 metros de perímetro."
+            >
+            Llegaron los franceses a principios del siglo XIX, Aldeanueva del
+            Camino fue saqueada y El Torno quemado y arrasado, como es normal la
+            gente huyó a refugiarse a la sierra, acampando debajo del castaño de
+            la Escarpia nombre que le viene desde que ocurrió este
+            acontecimiento. El motivo de este nombre es debido a que de sus ramas
+            colgaban una infinidad de escarpias y de estas todos los utensilios
+            que habían subido durante la huida.
+          </p>
+        </li>
+
+        <li id="siglo-xix-dehesa" class="history-item">
+          <p>
+            <img
+              class="media-float-right"
+              src="images/fecha_dehesa_sociedad.jpg"
+              width="190"
+              height="181"
+              alt="Fecha que nos indica el año de fundación de la dehesa Sociedad"
+            >
+            En 1860 el pueblo establece la Dehesa Sociedad y pasa a ser
+            propietario de la sierra, quedando la parte alta de esta en manos del
+            ayuntamiento, esta llamada ahora Dehesa Boyal.
+          </p>
+        </li>
+
+        <li id="siglo-xix-ferrocarril" class="history-item">
+          <p>
+            En 1875 llegó el ferrocarril, dándole impulso y vida al pueblo.
+          </p>
+        </li>
+
+        <li id="siglo-xx" class="history-item">
+          <p>
+            1936 estalla la Guerra Civil y quedamos dentro de la zona nacional, no
+            sufrió prácticamente nada, tan solo las bajas de aquellos que fueron
+            al frente. Lo peor vino después, durante la posguerra cuando eran
+            requisados el aceite, granos, y todo lo que sirviese para el sustento
+            de una España en ruinas. El que más y el que menos se las ingeniaba
+            para esconder lo que podía y evitar así que se lo quitasen.
+          </p>
+        </li>
+
+        <li id="emigracion" class="history-item">
+          <p>
+            Años 50 y 60 la emigración sacude fuertemente, solo los altos
+            índices de natalidad mantienen el número de habitantes. En la década
+            de los 70 llegó el oro rojo, la fresa, fue una década en que muchos de
+            los que se fueron volvieron ante tanta abundancia. El kilo se vendía
+            a 50 pesetas y el jornal se pagaba a 250 pesetas, echen cuentas. En
+            los 80 y 90 se remoza el pueblo con las construcciones de
+            consultorio médico, escuelas, hogar del pensionista, residencia de
+            ancianos, piscina natural, albergue, polideportivo, etc...
+          </p>
+        </li>
+      </ul>
+    </main>
+  </div>
+</body>
+</html>
