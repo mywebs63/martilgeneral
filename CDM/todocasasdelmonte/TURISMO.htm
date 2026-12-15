@@ -1,26 +1,154 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="es">
 <head>
-<meta http-equiv="content-type" content="text/html; charset=UTF-8" >
-<title>TURISMO</title>
-<meta name="generator" content="Bluefish 2.2.11" >
-<meta name="ProgId" content="FrontPage.Editor.Document">
-<meta name="Microsoft Theme" content="expeditn 0110, default">
-<meta name="Microsoft Border" content="tl">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TURISMO</title>
+  <style>
+    :root {
+      --bg-page: #FFFFCC;
+      --bg-card: #FFFDF0;
+      --accent-dark: #800000;
+      --link-color: #993300;
+      --link-visited: #CC3300;
+      --link-active: #FF6633;
+      --text-main: #1F1A14;
+      --border-soft: #E6D8A8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Book Antiqua", "Palatino Linotype", Georgia, serif;
+      line-height: 1.6;
+    }
+
+    /* Cabecera y banner */
+    .site-header {
+      text-align: center;
+      padding: 1.5rem 1rem 1rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .banner-img {
+      display: block;
+      max-width: 100%;
+      width: 600px;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .site-title {
+      margin: 0.75rem 0 0;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      color: var(--accent-dark);
+      letter-spacing: 0.06em;
+    }
+
+    /* Contenedor principal: 1 columna en móvil, 2 columnas en escritorio */
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 2.5rem;
+    }
+
+    /* Menú de navegación */
+    .nav-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .nav-menu a {
+      display: block;
+      padding: 0.85rem 1rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--accent-dark);
+      border-radius: 6px;
+      color: var(--link-color);
+      font-weight: bold;
+      font-size: 0.95rem;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-menu a:visited {
+      color: var(--link-visited);
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a:focus-visible {
+      background-color: #FFF7CC;
+      color: var(--link-active);
+      transform: translateX(3px);
+      outline: none;
+    }
+
+    /* Contenido principal */
+    .content {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+
+    .welcome-text {
+      margin: 0;
+      font-size: clamp(1.15rem, 2.6vw, 1.55rem);
+      font-weight: bold;
+      color: var(--accent-dark);
+    }
+
+    /* Escritorio y tablets grandes */
+    @media (min-width: 768px) {
+      .layout {
+        grid-template-columns: 260px 1fr;
+        gap: 2rem;
+        padding-top: 2rem;
+      }
+    }
+  </style>
 </head>
+<body>
 
-<body bgcolor="#FFFFCC" text="#000000" link="#993300" vlink="#CC3300" alink="#FF6633"><!--msnavigation--><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td><!--mstheme--><font face="book antiqua,times new roman,times">
-<p align="center"><font size="6"><strong>
-<img src="_derived/TURISMO.htm_cmp_expeditn110_bnr.gif" width="600" height="60" border="0" alt="TURISMO"></strong></font><br>
-&nbsp;</p>
-<p align="center">&nbsp;</p>
+  <header class="site-header">
+    <img
+      src="_derived/TURISMO.htm_cmp_expeditn110_bnr.gif"
+      alt="TURISMO"
+      width="600"
+      height="60"
+      class="banner-img"
+    >
+    <h1 class="site-title">TURISMO</h1>
+  </header>
 
-<!--mstheme--></font></td></tr><!--msnavigation--></table><!--msnavigation--><table dir="ltr" border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td valign="top" width="1%"><!--mstheme--><font face="book antiqua,times new roman,times"><b><font size="3" face="Bangle" color="#800000">
+  <div class="layout">
+    <nav class="nav-menu" aria-label="Secciones de turismo">
+      <a href="ALOJAMIENTOS.htm">ALOJAMIENTOS</a>
+      <a href="ATRACTIVOS%20TURISTICOS.htm">CON QUÉ DISFRUTAR</a>
+      <a href="ARTESANIA.htm">ARTESANÍA</a>
+      <a href="FIESTAS%20Y%20TRADICIONES.htm">FIESTAS Y TRADICIONES</a>
+    </nav>
 
-<nobr><a href="ALOJAMIENTOS.htm" target="">ALOJAMIENTOS</a></nobr><br> <nobr><a href="ATRACTIVOS%20TURISTICOS.htm" target="">CON&nbsp;QUE&nbsp;DISFRUTAR</a></nobr><br> <nobr><a href="ARTESANIA.htm" target="">ARTESANIA</a></nobr><br> <nobr><a href="FIESTAS%20Y%20TRADICIONES.htm" target="">FIESTAS&nbsp;Y&nbsp;TRADICIONES</a></nobr></font></b><!--mstheme--></font></td><td valign="top" width="24"></td><!--msnavigation--><td valign="top"><!--mstheme--><font face="book antiqua,times new roman,times">
-<p><b><font face="Bart" size="5" color="#800000">Si quiere visitarnos, aquí
-encontrará los lugares donde puede alojarse, como pasar el tiempo en las
-distintas estaciones que comprar y
-las fiestas que celebramos durante todo el año.</font></b><!--mstheme--></font><!--msnavigation--></td></tr><!--msnavigation--></table></body>
+    <main class="content">
+      <p class="welcome-text">
+        Si quiere visitarnos, aquí encontrará los lugares donde puede alojarse,
+        cómo pasar el tiempo en las distintas estaciones, qué comprar y las
+        fiestas que celebramos durante todo el año.
+      </p>
+    </main>
+  </div>
 
+</body>
 </html>

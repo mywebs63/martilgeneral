@@ -1,146 +1,433 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="es">
 <head>
-<meta http-equiv="content-type" content="text/html; charset=UTF-8" >
-<title>ALOJAMIENTOS</title>
-<meta name="generator" content="Bluefish 2.2.11" >
-<meta name="ProgId" content="FrontPage.Editor.Document">
-<meta name="Microsoft Theme" content="expeditn 0110, default">
-<meta name="Microsoft Border" content="t, default">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alojamientos - Madrigal de la Vera</title>
+    <style>
+        :root {
+            --primary: #2d5a27;      /* Verde naturaleza */
+            --primary-dark: #1e3f1a;
+            --accent: #d96b27;       /* Terracota / Naranja cálido */
+            --bg-body: #f9f8f3;      /* Crema muy suave */
+            --bg-card: #ffffff;
+            --text-main: #2c2c2c;
+            --text-muted: #5f5f5f;
+            --border-radius: 12px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Cabecera Principal */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+        }
+
+        header p {
+            font-size: 1.05rem;
+            opacity: 0.9;
+        }
+
+        /* Contenedor Principal */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.5rem 1rem 3rem;
+        }
+
+        /* Banner Destacado (La Ondina) */
+        .featured-banner {
+            background-color: #e8f4f2;
+            border: 2px solid #b8dcd6;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .featured-banner img {
+            width: 85px;
+            height: auto;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .featured-content {
+            text-align: center;
+            flex: 1;
+        }
+
+        .featured-content span {
+            display: block;
+            color: #800000;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .featured-content h2 {
+            margin: 0.25rem 0 0.75rem;
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+        }
+
+        .featured-content h2 a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .featured-content h2 a:hover {
+            text-decoration: underline;
+        }
+
+        .btn-web {
+            display: inline-block;
+            background-color: var(--primary);
+            color: #fff;
+            text-decoration: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+        }
+
+        .btn-web:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Títulos de Sección */
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        /* Grid de Tarjetas */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Tarjeta Individual */
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Tarjeta destacada (Albergue) ocupa todo el ancho en pantallas grandes */
+        .card-full {
+            grid-column: 1 / -1;
+            flex-direction: row;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            background-color: #e5e5e5;
+        }
+
+        .card-full .card-img {
+            width: 40%;
+            height: auto;
+            min-height: 250px;
+        }
+
+        .card-body {
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: space-between;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #f0ebe1;
+            color: #663300;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            align-self: flex-start;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.25rem;
+        }
+
+        /* Botón de llamada táctil */
+        .btn-call {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background-color: var(--accent);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: background-color 0.2s;
+            margin-top: auto;
+        }
+
+        .btn-call:hover {
+            background-color: #b8561b;
+        }
+
+        /* Ajustes para móviles */
+        @media (max-width: 768px) {
+            .featured-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .featured-banner img.hide-mobile {
+                display: none;
+            }
+
+            .card-full {
+                flex-direction: column;
+            }
+
+            .card-full .card-img {
+                width: 100%;
+                height: 220px;
+            }
+        }
+    </style>
 </head>
+<body>
 
-<body bgcolor="#FFFFCC" text="#000000" link="#993300" vlink="#CC3300" alink="#FF6633"><!--msnavigation--><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td><!--mstheme--><font face="book antiqua,times new roman,times">
-<p align="center">&nbsp;</p>
+    <header>
+        <h1>Alojamientos</h1>
+        <p>Guía de casas rurales, albergues y viviendas turísticas</p>
+    </header>
 
-<!--mstheme--></font></td></tr><!--msnavigation--></table><!--msnavigation--><table dir="ltr" border="0" cellpadding="0" cellspacing="0" width="100%"><tr><!--msnavigation--><td valign="top"><!--mstheme--><font face="book antiqua,times new roman,times">
-<div align="left">
-	<!--mstheme--></font><table border="1" width="1000" bordercolordark="#663300" bordercolorlight="#663300">
-		<tr>
-			<td><!--mstheme--><font face="book antiqua,times new roman,times">
-			<p align="center">&nbsp;</p>
-			<p align="center">
-			<font color="#FF6633" face="Algerian" style="font-size: 45pt; font-weight:700">
-			ALOJAMIENTOS</font></p>
-			<p align="center">&nbsp;<!--mstheme--></font></td>
-		</tr>
-	</table><!--mstheme--><font face="book antiqua,times new roman,times">
-	<!--mstheme--></font><table border="1" width="1000" id="table1" style="border-width:0px; " bgcolor="#FFFFFF" bordercolordark="#663300" bordercolorlight="#663300">
-	<tr>
-		<td width="165" style="border-style: none; border-width: medium; padding-left: 4px; padding-right: 4px" bordercolor="#993300" valign="bottom"><!--mstheme--><font face="book antiqua,times new roman,times">
-		<p align="center" style="margin-top: 5px; margin-bottom: 5px">
-              <font color="#FF0000" size="7">
-				<a target="_blank" href="http://www.ondinamadrigal.com/">
-				<img border="0" src="sello%20ondina.jpg" width="100" height="133"></a></font><p align="center" style="margin-top: 5px; margin-bottom: 5px">
-		&nbsp;<p align="center" style="margin-top: 5px; margin-bottom: 5px">
-		&nbsp;<!--mstheme--></font></td>
-		<td valign="top" style="border-style: none; border-width: medium" bgcolor="#CCFFFF"><!--mstheme--><font face="book antiqua,times new roman,times">
-		<p align="left" style="margin-bottom: 5px; margin-top:5px">
-		<font size="7" color="#800000" face="Addled">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Casas Rurales</font></p>
-<p align="left" style="margin-top: 5px; margin-bottom: 5px">
-<a href="http://www.ondinamadrigal.com/">
-<font face="Algerian" style="font-size: 46pt; text-decoration: none; font-weight: 700" color="#008000">
-La Ondina </font></a></p>
-		<p align="left" style="margin-top: 5px; margin-bottom: 5px">
-<font face="Algerian" style="font-size: 46pt; font-weight: 700" color="#008000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</font><a href="http://www.ondinamadrigal.com/">
-<font face="Algerian" style="font-size: 46pt; text-decoration: none; font-weight: 700" color="#008000">
-del Madrigal</font></a></p>
-		<p align="left" style="margin-top: 5px; margin-bottom: 5px">
-&nbsp;</p>
-		<!--mstheme--></font></td>
-		<td width="208" style="border-style: none; border-width: medium"><!--mstheme--><font face="book antiqua,times new roman,times">
-		<p align="center"><font color="#FF0000" size="7">
-				<a target="_blank" href="http://www.ondinamadrigal.com/">
-				<img border="0" src="sello%20ondina.jpg" width="100" height="133"></a>&nbsp; </font><!--mstheme--></font></td>
-	</tr>
-</table><!--mstheme--><font face="book antiqua,times new roman,times"></div>
-<p>&nbsp;</p>
-<div align="left">
-	<!--mstheme--></font><table border="1" width="1000" bordercolordark="#663300" bordercolorlight="#663300">
-		<tr>
-			<td><!--mstheme--><font face="book antiqua,times new roman,times">
-<p align="left">&nbsp;</p>
-			<p align="left"><font size="4" face="Calligraph421 BT">
-			<img border="4" src="images/albergue.jpg" align="right" alt="Albergue. 927179023" style="border: 4 inset #800080" width="399" height="267"></font></p>
-<p align="left">&nbsp;</p>
-			<p align="left">&nbsp;</p>
-<p align="left"><b><font color="#FF0000" size="5">Albergue turístico Aurora 
-boreal</font></b><font size="4" face="Calligraph421 BT"> construido sobre las ruinas de una fábrica de papel de fumar del siglo XIX. 50 plazas, repartidas en dos plantas. Sus vistas hacia la garganta, la sierra y hacia el valle hacen de él un
-lugar extremadamente bello; durante el verano pueden disfrutar de la piscina
-natural situada a 50 metros.</font></p>
-<p align="left">&nbsp;</p>
-<p align="left">&nbsp;</p>
-			<p align="left">&nbsp;</p>
-<div align="center">
-  <center>
-	<!--mstheme--></font><table border="2" width="623" height="1" bgcolor="#C0C0C0" cellpadding="0" bordercolordark="#663300" bordercolorlight="#663300">
-    <tr>
-      <td width="450" height="127" colspan="2"><!--mstheme--><font face="book antiqua,times new roman,times"><font size="4" color="#FFFF00">
-		Casa rural &quot;</font><font size="5" color="#FF0000"><b>L</b></font><b><font size="5" color="#FF0000">a 
-		casa de la abuela</font></b><font size="4" color="#FFFF00">&quot;, en el 
-		centro de la población junto a la iglesia, posee un jardín amplio.</font><!--mstheme--></font></td>
-      <td width="151" height="127"><!--mstheme--><font face="book antiqua,times new roman,times"><font color="#FFFF00">927481561</font><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="146" height="1"><!--mstheme--><font face="book antiqua,times new roman,times"><font color="#FFFF00"><img border="0" src="images/casa_de_justo.jpg" width="147" height="247"></font><!--mstheme--></font></td>
-      <td width="298" height="1"><!--mstheme--><font face="book antiqua,times new roman,times"><font color="#FFFF00">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-		</font><b><font color="#FF0000" size="5">El Balcón</font></b><p>
-		<font color="#FFFF00">Casa de tres plantas, con calefacción y
-        cuatro habitaciones, salón rústico, recién construida.</font><!--mstheme--></font></td>
-      <td width="151" height="1"><!--mstheme--><font face="book antiqua,times new roman,times"><font color="#FFFF00">927179055</font><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="450" height="33" colspan="2"><!--mstheme--><font face="book antiqua,times new roman,times"><font color="#FFFF00">Tres plantas, una terraza.</font><!--mstheme--></font></td>
-      <td width="151" height="33"><!--mstheme--><font face="book antiqua,times new roman,times"><font color="#FFFF00">927179096</font><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="146" height="33"><!--mstheme--><font face="book antiqua,times new roman,times"><font color="#FFFF00"><img border="0" src="images/casa_jose_ignacio.jpg" width="148" height="242"></font><!--mstheme--></font></td>
-      <td width="298" height="33"><!--mstheme--><font face="book antiqua,times new roman,times"><font color="#FFFF00">Tres plantas, dos terrazas</font><!--mstheme--></font></td>
-      <td width="151" height="33"><!--mstheme--><font face="book antiqua,times new roman,times"><font color="#FFFF00">927179040</font><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="450" height="33" colspan="2"><!--mstheme--><font face="book antiqua,times new roman,times"><font color="#FFFF00">Dos plantas, con una terraza cubierta de
-        madera</font><!--mstheme--></font></td>
-      <td width="151" height="33"><!--mstheme--><font face="book antiqua,times new roman,times"><font color="#FFFF00">927179140</font><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="450" height="33" colspan="2"><!--mstheme--><font face="book antiqua,times new roman,times"><font color="#FFFF00">Dos plantas, con terraza</font><!--mstheme--></font></td>
-      <td width="151" height="33"><!--mstheme--><font face="book antiqua,times new roman,times"><font color="#FFFF00">943520281</font><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="450" height="33" colspan="2"><!--mstheme--><font face="book antiqua,times new roman,times"><font color="#FFFF00">Dos plantas,
-        tres habitaciones.</font><!--mstheme--></font></td>
-      <td width="151" height="33"><!--mstheme--><font face="book antiqua,times new roman,times"><font color="#FFFF00">927179131</font><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="450" height="33" colspan="2"><!--mstheme--><font face="book antiqua,times new roman,times"><font color="#FFFF00">Dos plantas, 4 habitaciones, 2 terrazas,
-        totalmente amueblada</font><!--mstheme--></font></td>
-      <td width="151" height="33"><!--mstheme--><font face="book antiqua,times new roman,times"><font color="#FFFF00">927179071</font><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="450" height="33" colspan="2"><!--mstheme--><font face="book antiqua,times new roman,times"><font color="#FFFF00">Una planta, con terraza.</font><!--mstheme--></font></td>
-      <td width="151" height="33"><!--mstheme--><font face="book antiqua,times new roman,times"><font color="#FFFF00">916934347</font><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="450" height="33" colspan="2"><!--mstheme--><font face="book antiqua,times new roman,times"><font color="#FFFF00">Dos plantas, 3 dormitorios, 2
-        cuartos de baño, chimenea, jardín y barbacoa.&nbsp;</font><!--mstheme--></font></td>
-      <td width="151" height="33"><!--mstheme--><font face="book antiqua,times new roman,times"><font color="#FFFF00">943523179</font><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="450" height="33" colspan="2"><!--mstheme--><font face="book antiqua,times new roman,times"><font color="#FFFF00">Una planta, 3 habitaciones, chimenea.</font><!--mstheme--></font></td>
-      <td width="151" height="33"><!--mstheme--><font face="book antiqua,times new roman,times"><font color="#FFFF00">927179166</font><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="450" height="33" colspan="2"><!--mstheme--><font face="book antiqua,times new roman,times"><font color="#FFFF00">Vivienda nueva, 3 plantas, 3
-        habitaciones, dos cuartos de baño, comedor y cocina.</font><!--mstheme--></font></td>
-      <td width="151" height="33"><!--mstheme--><font face="book antiqua,times new roman,times"><font color="#FFFF00">927179044</font><!--mstheme--></font></td>
-    </tr>
-  </table><!--mstheme--><font face="book antiqua,times new roman,times"></center>
-</div>
-			<p>&nbsp;<!--mstheme--></font></td>
-		</tr>
-	</table><!--mstheme--><font face="book antiqua,times new roman,times">
-</div>
-&nbsp;<!--mstheme--></font><!--msnavigation--></td></tr><!--msnavigation--></table></body>
+    <main class="container">
 
+        <!-- Destacado: La Ondina del Madrigal -->
+        <section class="featured-banner">
+            <a href="https://ondinamadrigal.pages.dev/" target="_blank" rel="noopener">
+                <img src="sello%20ondina.jpg" alt="Sello La Ondina del Madrigal">
+            </a>
+            <div class="featured-content">
+                <span>Casas Rurales</span>
+                <h2><a href="https://ondinamadrigal.pages.dev/" target="_blank" rel="noopener">La Ondina del Madrigal</a></h2>
+                <a href="https://ondinamadrigal.pages.dev/" target="_blank" rel="noopener" class="btn-web">Visitar sitio web &rarr;</a>
+            </div>
+            <a href="https://ondinamadrigal.pages.dev/" target="_blank" rel="noopener" class="hide-mobile">
+                <img src="sello%20ondina.jpg" alt="Sello La Ondina del Madrigal" class="hide-mobile">
+            </a>
+        </section>
+
+        <h2 class="section-title">Oferta de Alojamientos</h2>
+
+        <div class="grid">
+            <!-- Albergue -->
+            <article class="card card-full">
+                <img src="images/albergue.jpg" alt="Albergue turístico Aurora Boreal" class="card-img">
+                <div class="card-body">
+                    <div>
+                        <span class="badge">Albergue Turístico · 50 plazas</span>
+                        <h3 class="card-title">Albergue Turístico Aurora Boreal</h3>
+                        <p class="card-text">Construido sobre las ruinas de una fábrica de papel de fumar del siglo XIX. Repartido en dos plantas con vistas privilegiadas hacia la garganta, la sierra y el valle. En verano se puede disfrutar de la piscina natural situada a tan solo 50 metros.</p>
+                    </div>
+                    <a href="tel:927179023" class="btn-call">📞 Llamar: 927 17 90 23</a>
+                </div>
+            </article>
+
+            <!-- La casa de la abuela -->
+            <article class="card">
+                <div class="card-body">
+                    <div>
+                        <span class="badge">Casa Rural</span>
+                        <h3 class="card-title">La casa de la abuela</h3>
+                        <p class="card-text">Situada en el centro de la población junto a la iglesia. Dispone de un amplio jardín ideal para descansar.</p>
+                    </div>
+                    <a href="tel:927481561" class="btn-call">📞 Llamar: 927 48 15 61</a>
+                </div>
+            </article>
+
+            <!-- El Balcón -->
+            <article class="card">
+                <img src="images/casa_de_justo.jpg" alt="Casa Rural El Balcón" class="card-img">
+                <div class="card-body">
+                    <div>
+                        <span class="badge">Casa Rural</span>
+                        <h3 class="card-title">El Balcón</h3>
+                        <p class="card-text">Casa recién construida de tres plantas, equipada con calefacción, cuatro habitaciones y un acogedor salón rústico.</p>
+                    </div>
+                    <a href="tel:927179055" class="btn-call">📞 Llamar: 927 17 90 55</a>
+                </div>
+            </article>
+
+            <!-- Alojamiento con foto (José Ignacio) -->
+            <article class="card">
+                <img src="images/casa_jose_ignacio.jpg" alt="Alojamiento de tres plantas" class="card-img">
+                <div class="card-body">
+                    <div>
+                        <span class="badge">Alojamiento</span>
+                        <h3 class="card-title">Casa de 3 plantas y 2 terrazas</h3>
+                        <p class="card-text">Vivienda distribuida en tres plantas que cuenta con dos terrazas.</p>
+                    </div>
+                    <a href="tel:927179040" class="btn-call">📞 Llamar: 927 17 90 40</a>
+                </div>
+            </article>
+
+            <!-- Resto de alojamientos -->
+            <article class="card">
+                <div class="card-body">
+                    <div>
+                        <span class="badge">Alojamiento</span>
+                        <h3 class="card-title">Casa de 3 plantas</h3>
+                        <p class="card-text">Vivienda de tres plantas equipada con una terraza.</p>
+                    </div>
+                    <a href="tel:927179096" class="btn-call">📞 Llamar: 927 17 90 96</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-body">
+                    <div>
+                        <span class="badge">Alojamiento</span>
+                        <h3 class="card-title">Casa con terraza de madera</h3>
+                        <p class="card-text">Alojamiento de dos plantas con una terraza cubierta de madera.</p>
+                    </div>
+                    <a href="tel:927179140" class="btn-call">📞 Llamar: 927 17 91 40</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-body">
+                    <div>
+                        <span class="badge">Alojamiento</span>
+                        <h3 class="card-title">Casa de 2 plantas y terraza</h3>
+                        <p class="card-text">Vivienda distribuida en dos plantas con terraza exterior.</p>
+                    </div>
+                    <a href="tel:943520281" class="btn-call">📞 Llamar: 943 52 02 81</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-body">
+                    <div>
+                        <span class="badge">Alojamiento</span>
+                        <h3 class="card-title">Casa de 3 habitaciones</h3>
+                        <p class="card-text">Alojamiento distribuido en dos plantas con tres habitaciones.</p>
+                    </div>
+                    <a href="tel:927179131" class="btn-call">📞 Llamar: 927 17 91 31</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-body">
+                    <div>
+                        <span class="badge">Alojamiento</span>
+                        <h3 class="card-title">Casa de 4 habitaciones</h3>
+                        <p class="card-text">Totalmente amueblada. Dispone de dos plantas, cuatro habitaciones y dos terrazas.</p>
+                    </div>
+                    <a href="tel:927179071" class="btn-call">📞 Llamar: 927 17 90 71</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-body">
+                    <div>
+                        <span class="badge">Alojamiento</span>
+                        <h3 class="card-title">Casa de 1 planta</h3>
+                        <p class="card-text">Cómoda vivienda de una sola planta con terraza.</p>
+                    </div>
+                    <a href="tel:916934347" class="btn-call">📞 Llamar: 916 93 43 47</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-body">
+                    <div>
+                        <span class="badge">Alojamiento</span>
+                        <h3 class="card-title">Casa con jardín y barbacoa</h3>
+                        <p class="card-text">Dos plantas, 3 dormitorios, 2 cuartos de baño, chimenea, jardín y barbacoa.</p>
+                    </div>
+                    <a href="tel:943523179" class="btn-call">📞 Llamar: 943 52 31 79</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-body">
+                    <div>
+                        <span class="badge">Alojamiento</span>
+                        <h3 class="card-title">Casa de 1 planta con chimenea</h3>
+                        <p class="card-text">Alojamiento de una sola planta con tres habitaciones y chimenea.</p>
+                    </div>
+                    <a href="tel:927179166" class="btn-call">📞 Llamar: 927 17 91 66</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-body">
+                    <div>
+                        <span class="badge">Alojamiento</span>
+                        <h3 class="card-title">Vivienda nueva de 3 plantas</h3>
+                        <p class="card-text">Vivienda de nueva construcción con 3 plantas, 3 habitaciones, dos cuartos de baño, comedor y cocina.</p>
+                    </div>
+                    <a href="tel:927179044" class="btn-call">📞 Llamar: 927 17 90 44</a>
+                </div>
+            </article>
+        </div>
+    </main>
+
+</body>
 </html>

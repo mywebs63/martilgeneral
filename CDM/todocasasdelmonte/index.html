@@ -1,130 +1,145 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="Content-Language" content="es">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Todo Casas del Monte</title>
   <meta name="keywords" content="Muebles, Casas del Monte, La Ondina del Madrigal, Mártil, Extremadura, Cáceres, Ambroz">
   <meta name="description" content="Casas del Monte, martil">
   <meta name="generator" content="Bluefish 2.2.15" >
   <base target="_self">
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      font-family: Verdana, sans-serif;
-      background: url('fondo casasdelmonte.jpg') no-repeat center center fixed;
+      padding: 16px;
+      background-image: url("fondo%20casasdelmonte.jpg");
       background-size: cover;
-      color: #000080;
+      background-position: center;
+      background-attachment: fixed;
+      font-family: Verdana, sans-serif;
     }
+
     a {
       text-decoration: none;
-      color: #FF0000;
     }
-    a:hover {
-      text-decoration: underline;
-    }
-    header {
-      display: flex;
-      align-items: center;
-      padding: 10px;
-      background-color: rgba(255, 255, 255, 0.8);
-      flex-wrap: wrap;
-    }
-    header img.escudo {
-      width: 120px;
-      height: auto;
-      margin-right: 15px;
-    }
-    header .banner img {
-      width: 100%;
-      max-width: 516px;
-      height: auto;
-    }
-    h1 {
-      font-size: 2rem;
-      color: #000080;
-      margin: 10px 0 0 0;
-      flex-basis: 100%;
-    }
-    .links {
-      text-align: center;
-      margin: 20px 0;
-      background-color: #000;
-      padding: 10px;
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-    .links a {
-      color: #FF0000;
-      font-size: 1.5rem;
-      background-color: #000;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .links a img {
-      width: 70px;
-      height: auto;
-    }
-    iframe {
-      width: 100%;
-      height: 5000px;
-      border: none;
-      display: block;
+
+    .container {
+      max-width: 1000px;
       margin: 0 auto;
     }
-    @media (max-width: 600px) {
-      header {
-        flex-direction: column;
-        align-items: center;
-      }
-      header img.escudo {
-        margin-bottom: 10px;
-        margin-right: 0;
-        width: 80px;
-      }
-      .links {
-        flex-direction: column;
-        gap: 10px;
-      }
-      .links a {
-        font-size: 1.2rem;
-        justify-content: center;
-      }
-      .links a img {
-        width: 50px;
-      }
+
+    .header-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      border: 2px solid #000000;
+      padding: 12px;
+      background-color: rgba(255, 255, 255, 0.85);
+    }
+
+    .escudo {
+      width: 173px;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    .banner-wrap {
+      border: 4px ridge #cccccc;
+      background-color: #ffffff;
+      padding: 4px;
+      max-width: 100%;
+    }
+
+    .banner-wrap img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .site-title {
+      margin: 8px 0 0;
+      font-size: 24px;
+      color: #000080;
+      font-family: Verdana, sans-serif;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin: 24px 0;
+    }
+
+    .cta-row img {
+      width: 100px;
+      height: 133px;
+      display: block;
+    }
+
+    .cta-link {
+      background-color: #000000;
+      color: #ff0000;
+      font-size: 36px;
+      font-weight: bold;
+      padding: 8px 18px;
+      display: inline-block;
+    }
+
+    .divider {
+      border: 1px solid #000000;
+      background-color: #000000;
+      height: 16px;
+      width: 100%;
+      margin: 24px 0;
+    }
+
+    .content-frame {
+      width: 100%;
+      min-height: 1200px;
+      height: 85vh;
+      border: 0;
+      display: block;
+      background-color: #ffffff;
     }
   </style>
 </head>
 <body>
+  <div class="container">
+    <header class="header-box">
+      <img class="escudo" src="Escudo%20Casasdelmonte%20peque.jpg" alt="Escudo de Casas del Monte">
+      <div>
+        <div class="banner-wrap">
+          <img src="images/Diapositiva1.GIF" alt="Banner de Casas del Monte" width="516" height="143">
+        </div>
+        <h1 class="site-title">Casas del Monte</h1>
+      </div>
+    </header>
 
-<header>
-  <img src="Escudo Casasdelmonte peque.jpg" alt="Escudo Casas del Monte" class="escudo">
-  <div class="banner">
-    <img src="images/Diapositiva1.GIF" alt="Banner Casas del Monte">
+    <div class="cta-row">
+      <a target="_blank" rel="noopener noreferrer" href="https://ondinamadrigal.pages.dev/">
+        <img src="sello%20ondina.jpg" alt="Sello La Ondina del Madrigal">
+      </a>
+      <a class="cta-link" target="_blank" rel="noopener noreferrer" href="https://martilgeneral.pages.dev">
+        Muebles Mártil
+      </a>
+    </div>
+
+    <div class="divider" role="separator"></div>
+
+    <iframe
+      name="I2"
+      class="content-frame"
+      src="todocasas.html"
+      title="Contenido de Casas del Monte">
+      El explorador no admite los marcos flotantes o no está configurado actualmente para mostrarlos.
+    </iframe>
   </div>
-  <h1>Casas del Monte</h1>
-</header>
-
-<nav class="links">
-  <a href="https://ondinamadrigal.pages.dev/" target="_blank" rel="noopener">
-    <img src="sello ondina.jpg" alt="Sello Ondina">
-    La Ondina del Madrigal
-  </a>
-  <a href="https://martilgeneral.pages.dev" target="_blank" rel="noopener">
-    Muebles Mártil
-  </a>
-</nav>
-
-<main>
-  <iframe name="I2" src="todocasas.html" scrolling="no" aria-label="Contenido de Todo Casas del Monte">
-    Su navegador no soporta frames.
-  </iframe>
-</main>
-
 </body>
 </html>

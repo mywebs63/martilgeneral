@@ -1,22 +1,148 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="es">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=windows-1252" x-undefined>
-<title>NATURALEZA</title>
-<meta name="GENERATOR" content="Microsoft FrontPage 4.0">
-<meta name="ProgId" content="FrontPage.Editor.Document">
-<meta name="Microsoft Theme" content="expeditn 0110, default">
-<meta name="Microsoft Border" content="t, default">
+    <meta charset="UTF-8">
+    <!-- Etiqueta esencial para que la página sea responsiva en móviles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NATURALEZA - Recursos Naturales</title>
+    <style>
+        /* Variables de color basadas en tu diseño original */
+        :root {
+            --bg-crema: #FFFFCC;
+            --texto-principal: #1a1a1a;
+            --acento-tierra: #993300;
+            --acento-hover: #CC3300;
+            --acento-activo: #FF6633;
+            --blanco-tarjeta: #ffffff;
+        }
+
+        /* Reseteo básico para consistencia entre navegadores */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-crema);
+            color: var(--texto-principal);
+            /* Tipografía clásica similar a Book Antiqua pero optimizada para pantallas */
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Cabecera adaptativa */
+        header {
+            text-align: center;
+            padding: 2rem 1rem 1rem;
+            border-bottom: 2px solid rgba(153, 51, 0, 0.2);
+        }
+
+        /* Banner responsivo (reemplaza el ancho fijo de 600px) */
+        .banner-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Título alternativo en texto por si la imagen antigua no carga */
+        .titulo-principal {
+            color: var(--acento-tierra);
+            font-size: clamp(1.8rem, 5vw, 2.5rem); /* Tamaño fluido según pantalla */
+            letter-spacing: 2px;
+            margin-top: 0.5rem;
+        }
+
+        /* Contenedor principal centrado */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1.2rem;
+        }
+
+        /* Tarjeta de contenido para mejorar la lectura en móvil */
+        .contenedor-contenido {
+            background-color: rgba(255, 255, 255, 0.65);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(153, 51, 0, 0.15);
+        }
+
+        h2 {
+            color: var(--acento-tierra);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        /* Estilos de enlaces respetando tus colores originales */
+        a {
+            color: var(--acento-tierra);
+            text-decoration: underline;
+            font-weight: bold;
+            transition: color 0.2s ease;
+        }
+
+        a:hover, a:focus {
+            color: var(--acento-hover);
+        }
+
+        a:active {
+            color: var(--acento-activo);
+        }
+
+        /* Pie de página */
+        footer {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            font-size: 0.9rem;
+            color: #555;
+            border-top: 1px solid rgba(153, 51, 0, 0.2);
+        }
+
+        /* Ajustes específicos para pantallas pequeñas (móviles) */
+        @media (max-width: 600px) {
+            header {
+                padding: 1.2rem 0.8rem;
+            }
+            main {
+                margin: 1rem auto;
+            }
+            .contenedor-contenido {
+                padding: 1.2rem;
+            }
+        }
+    </style>
 </head>
+<body>
 
-<body bgcolor="#FFFFCC" text="#000000" link="#993300" vlink="#CC3300" alink="#FF6633"><!--msnavigation--><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td><!--mstheme--><font face="book antiqua,times new roman,times">
-<p align="center"><font size="6"><strong>
-<img src="_derived/RECURSOS%20NATURALES.htm_cmp_expeditn110_bnr.gif" width="600" height="60" border="0" alt="NATURALEZA"></strong></font><br>
-&nbsp;</p>
-<p align="center">&nbsp;</p>
+    <header>
+        <!-- Mantiene tu imagen original pero adaptada a móvil. 
+             Si ya no tienes el archivo .gif, puedes borrar la etiqueta <img> y dejar solo el <h1> -->
+        <img src="_derived/RECURSOS%20NATURALES.htm_cmp_expeditn110_bnr.gif" alt="NATURALEZA" class="banner-img" onerror="this.style.display='none'">
+        <h1 class="titulo-principal">NATURALEZA</h1>
+    </header>
 
-<!--mstheme--></font></td></tr><!--msnavigation--></table><!--msnavigation--><table dir="ltr" border="0" cellpadding="0" cellspacing="0" width="100%"><tr><!--msnavigation--><td valign="top"><!--mstheme--><font face="book antiqua,times new roman,times">
+    <main>
+        <section class="contenedor-contenido">
+            <h2>Recursos Naturales</h2>
+            <p>Bienvenido a esta sección dedicada a la naturaleza. Este espacio está listo para que añadas tus textos, fotografías o enlaces.</p>
+            <p>Ejemplo de enlace con tus colores originales: <a href="#">Explorar ecosistemas</a>.</p>
+        </section>
+    </main>
 
-<!--mstheme--></font><!--msnavigation--></td></tr><!--msnavigation--></table></body>
+    <footer>
+        <p>&copy; 2026 Naturaleza - Todos los derechos reservados</p>
+    </footer>
 
+</body>
 </html>

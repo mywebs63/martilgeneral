@@ -1,199 +1,332 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="es">
 <head>
-<meta http-equiv="content-type" content="text/html; charset=UTF-8" >
-<title>FIESTAS Y TRADICIONES</title>
-<meta name="generator" content="Bluefish 2.2.11" >
-<meta name="ProgId" content="FrontPage.Editor.Document">
-<meta name="Microsoft Theme" content="expeditn 0110, default">
-<meta name="Microsoft Border" content="t, default">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiestas y Tradiciones - Casa del Monte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #fdfaf5;
+      --bg-card: #ffffff;
+      --primary: #8c2d19;       /* Terracota / Rojo festivo tradicional */
+      --primary-light: #f9ebe8;
+      --accent: #d97706;        /* Ámbar / Dorado cálido */
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --border-color: #e5e7eb;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Cabecera moderna */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #5c190c 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 3.5rem 1.5rem 3rem;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Contenedor principal */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    /* Tarjetas de festividades (Diseño Mobile-First) */
+    .fiestas-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .fiesta-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .fiesta-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Imagen de la festividad */
+    .fiesta-img-wrapper {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      background-color: #e5e0d8;
+      overflow: hidden;
+    }
+
+    .fiesta-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .fiesta-card:hover .fiesta-img-wrapper img {
+      transform: scale(1.04);
+    }
+
+    /* Etiqueta de fecha flotante */
+    .fecha-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background-color: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      letter-spacing: 0.02em;
+    }
+
+    /* Contenido textual */
+    .fiesta-content {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .fiesta-content h2 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.45rem;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .fiesta-content p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Destacado gastronómico o dato curioso */
+    .nota-tradicion {
+      background-color: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 0.85rem 1rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      margin-top: 0.25rem;
+    }
+
+    /* Pie de página */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* Adaptación a pantallas medianas y grandes (Tablets / PC) */
+    @media (min-width: 768px) {
+      .fiesta-card {
+        flex-direction: row;
+        align-items: stretch;
+      }
+
+      .fiesta-img-wrapper {
+        width: 300px;
+        min-width: 300px;
+        height: auto;
+      }
+
+      .fiesta-content {
+        padding: 2rem;
+        justify-content: center;
+      }
+    }
+  </style>
 </head>
+<body>
 
-<body bgcolor="#FFFFCC" text="#000000" link="#993300" vlink="#CC3300" alink="#FF6633"><!--msnavigation--><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td><!--mstheme--><font face="book antiqua,times new roman,times">
-<p align="center"><font size="6"><strong>
-<img src="_derived/FIESTAS%20Y%20TRADICIONES.htm_cmp_expeditn110_bnr.gif" width="600" height="60" border="0" alt="FIESTAS Y TRADICIONES"></strong></font><br>
-&nbsp;</p>
-<p align="center">&nbsp;</p>
+  <header>
+    <h1>Fiestas y Tradiciones</h1>
+    <p>Calendario festivo, costumbres centenarias y gastronomía popular de Casa del Monte</p>
+  </header>
 
-<!--mstheme--></font></td></tr><!--msnavigation--></table><!--msnavigation--><table dir="ltr" border="0" cellpadding="0" cellspacing="0" width="100%"><tr><!--msnavigation--><td valign="top"><!--mstheme--><font face="book antiqua,times new roman,times">
-<!--msthemeseparator--><p align="center"><img src="_themes/expeditn/exphorsa.gif" width="600" height="10" alt="horizontal rule"></p>
-&nbsp;
-<p>&nbsp;</p>
-<div align="center">
-  <center><!--mstheme--></font><table border="0" width="669" height="1" bgcolor="#C0C0C0" cellpadding="0">
-    <tr>
-      <td width="150" height="41" background="images/calbotero_13.jpg" bordercolor="#000000" style="border-style: solid; border-width: 4"><!--mstheme--><font face="book antiqua,times new roman,times"><b><font face="Calligraph421 BT" size="4" color="#FFFFFF">Fecha</font></b><!--mstheme--></font></td>
-      <td width="497" height="41" background="images/calbotero_13.jpg" bordercolor="#000000" style="border-style: solid; border-width: 4"><!--mstheme--><font face="book antiqua,times new roman,times"><font color="#FFFFFF">Celebración</font><!--mstheme--></font></td>
-    </tr>
-  <tr>
-    <td width="150" height="34" style="border: 7 solid #FF0000"><!--mstheme--><font face="book antiqua,times new roman,times"><p align="center"><b><font face="Calligraph421 BT" size="4" color="#FFFFFF">20
-      de Enero</font></b><!--mstheme--></font></td>
-    <td width="497" height="263" rowspan="2" style="border: 7 solid #FF0000"><!--mstheme--><font face="book antiqua,times new roman,times"><b><font size="2" face="Calligraph421 BT" color="#FFFFFF">En este día se celebra la fiesta
-      de los Santos Patrones de la Iglesia Parroquial. Como tradición de esta
-      fiesta decir que cada año le corresponde a 4 vecinos ser mayordomo y
-      tiene derecho a sacar y meter las andas, con los Patrones San Fabián y
-      San Sebastián, de la iglesia además de llevarlos en procesión por el
-      pueblo, los agraciados con este honor celebran un convite al que son
-      invitados los vecinos del pueblo.</font>
-      </b>
-      <p><b><font size="2" face="Calligraph421 BT" color="#FFFFFF">Cada año, siguiendo un orden predeterminado desde hace siglos, le
-      corresponde ser mayordomo a dos vecinos de ambos lados de la calle por la
-      que discurra la vez, por este motivo puede que no le toque a algunas
-      familias en toda su vida, las cuadras o casillas no cuentan, tan solo
-      aquellas viviendas en las que haya moradores o en su caso que los hubo y
-      se trasladaron a otra vivienda, si es alquilada la fiesta la celebrará el
-      morador de la casa aunque no sea propietario.</font></b><!--mstheme--></font></td>
-    </tr>
-    <tr>
-    <td width="150" height="294" background="images/calbotero_13.jpg"><!--mstheme--><font face="book antiqua,times new roman,times">&nbsp;<!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="150" height="45" style="border: 7 solid #FF0000"><!--mstheme--><font face="book antiqua,times new roman,times"><b><font face="Calligraph421 BT" size="4" color="#FFFFFF">2 de Febrero</font></b><!--mstheme--></font></td>
-      <td width="497" height="142" rowspan="2" style="border: 7 solid #FF0000"><!--mstheme--><font face="book antiqua,times new roman,times"><b><font size="2" face="Calligraph421 BT" color="#FFFFFF">Día de las candelas, procesión
-        en honor a la Candelaria, esta festividad, tiene como misión el
-        bendecir a los niños que el año anterior fueron bautizados. Las madres
-        con los niños van en procesión, alrededor de la iglesia, acompañadas
-        de una vela encendida. Se dice que si la vela no se apaga ese años se
-        secaran bien los higos.</font></b><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="150" height="85" background="images/cascada_madrigala_color.jpg"><!--mstheme--><font face="book antiqua,times new roman,times">&nbsp;<!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="150" height="49" style="border: 7 solid #FF0000"><!--mstheme--><font face="book antiqua,times new roman,times"><b><font face="Calligraph421 BT" size="4" color="#FFFFFF">Carnavales</font></b><!--mstheme--></font></td>
-      <td width="497" height="264" rowspan="2" style="border: 7 solid #FF0000"><!--mstheme--><font face="book antiqua,times new roman,times"><b><font size="2" face="Calligraph421 BT" color="#FFFFFF">Celebrados durante el Domingo,
-        Lunes, Martes y Miércoles de ceniza con el entierro de la sardina.
-        Siempre se celebraron ni la prohibición del régimen franquista lo
-        impidió. Hoy en día sin duda es la fiesta de las mujeres, ellas son
-        las autenticas protagonistas del carnaval, durante varias semanas antes
-        ya están preparando sus trajes, con poco dinero y mucha imaginación.
-        Se disfrazan los tres días Domingo, Lunes y Martes. A las cinco de la
-        tarde comienza el desfile por todo el pueblo, acompañado de la
-        charanga, para terminar en la plaza de los Morales, donde continúa la
-        fiesta. El Miércoles de Ceniza la sardina es enterrada entre llantos
-        que desaparecen en cuanto llegan las sardinas asadas y el chocolate o
-        las migas, dependiendo del año.</font>
-        </b>
-        <p><b><font size="2" face="Calligraph421 BT" color="#FFFFFF">En estas fechas las patatas escabechadas y
-        las roscas fritas, no pueden faltar en ninguna casa si se quiere
-        completar la fiesta.</font></b></p>
-      <!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="150" height="300" background="images/chorro_de_agua.jpg"><!--mstheme--><font face="book antiqua,times new roman,times">&nbsp;<!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="150" height="52" style="border: 7 solid #FF0000"><!--mstheme--><font face="book antiqua,times new roman,times"><b><font face="Calligraph421 BT" size="4" color="#FFFFFF">Semana Santa y Quintos</font></b><!--mstheme--></font></td>
-      <td width="497" height="264" rowspan="2" style="border: 7 solid #FF0000"><!--mstheme--><font face="book antiqua,times new roman,times"><b><font size="2" face="Calligraph421 BT" color="#FFFFFF">Mientras en otras localidades de la
-        geografía española la Semana Santa se vive con devoción, aquí se
-        disfruta de la naturaleza. No faltan los pasos procesionales, pero la
-        tranquilidad y la explosión de la primavera reinan sobre todo lo
-        demás. Por estas fechas los quintos suelen celebrar la Quinta, pasean
-        por todo un macho cabrío al que le adornan con campanillos. Permanecen
-        durante toda la semana en estado de embriaguez, recorriendo
-        constantemente los bares, por las noches la serenata. El miércoles
-        pasan por todo el pueblo pidiendo, llevándose los chorizos, huevos y
-        dinero que les dan a la casa en el que pasan toda la semana de la
-        quinta. Durante este año que dura su quinta tienen el derecho y la
-        obligación de cobrar el piso a los forasteros que se echan novia del
-        pueblo, si no lo pagan corren el peligro de caer al pilón.</font>
-        </b>
-        <p><b><font size="2" face="Calligraph421 BT" color="#FFFFFF">El día más esperado de toda la Semana Santa es el Domingo de
-        Pascua, ese día está destinado a salir al campo a comerse el hornazo y
-        el bollo con todos los amigos o familiares.</font></b><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="150" height="318" background="images/campanario_desde_piedra_labradas.jpg"><!--mstheme--><font face="book antiqua,times new roman,times">&nbsp;<!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="150" height="57" style="border: 7 solid #FF0000"><!--mstheme--><font face="book antiqua,times new roman,times"><b><font face="Calligraph421 BT" size="4" color="#FFFFFF">San Marcos. 25 de Abril</font></b><!--mstheme--></font></td>
-      <td width="497" height="264" rowspan="2" style="border: 7 solid #FF0000"><!--mstheme--><font face="book antiqua,times new roman,times"><b><font face="Calligraph421 BT" color="#FFFFFF" size="2">Durante
-        cuatro días consecutivos se celebra la festividad de San Marcos,
-        patrón de la Cooperativa. No faltan las verbenas nocturnas hasta altas
-        horas de la madrugada, en el mismo local de la Cooperativa. El primer
-        día todos los habitantes y aquellos que se acercan son invitados al
-        convite que ofrece la Cooperativa San Marcos, les aconsejamos que ese
-        día no hagan comida.</font>
-        </b>
-        <p><b><font face="Calligraph421 BT" color="#FFFFFF" size="2">Como es la segunda fiesta en
-        importancia del año las peñas ya empiezan a funcionar, convirtiéndose
-        en la antesala de la catarsis total que se produce en Septiembre.</font></b></p>
-        <p><b><font face="Calligraph421 BT" color="#FFFFFF" size="2">Cuentan que en 1659 se fundó
-        la cofradía de San Marcos y que esta llevaba en procesión a un buey,
-        que el día anterior había sido bendecido en el interior de la iglesia,
-        el 25 de Abril, festividad del Santo, asistía a misa junto con los
-        fieles y recorría todo el pueblo en procesión. El buey era introducido
-        en todas las casas para que la bendición también llegase a las casas,
-        si el animal se negaba a entrar en alguna vivienda, significaba que ese
-        año iba a ocurrir alguna desgracia a los moradores. Todo esto lo
-        hacían sin consentimiento de la Iglesia pero si con el beneplácito y
-        complicidad de los párrocos, hasta que se prohibió definitivamente en
-        1753.</font></b><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="150" height="416" background="images/fondo_azul.jpg"><!--mstheme--><font face="book antiqua,times new roman,times">&nbsp;<!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="150" height="50" style="border: 7 solid #FF0000"><!--mstheme--><font face="book antiqua,times new roman,times"><b><font face="Calligraph421 BT" size="4" color="#FFFFFF">Feria, 1 de Septiembre</font></b><!--mstheme--></font></td>
-      <td width="497" height="179" rowspan="2" style="border: 7 solid #FF0000"><!--mstheme--><font face="book antiqua,times new roman,times"><b><font face="Calligraph421 BT" color="#FFFFFF" size="2">Este
-        día por la mañana en el lugar de la Torre, en la Cañada Leonesa que
-        atraviesa el término de Sur a Norte, se reúnen caballos, mulos y&nbsp;
-        burros para la compraventa de los mismos y si no tienen intenciones de
-        vender para pasear y dar una y otra vuelta por la cañada, luciendo las
-        mejores galas. No falta el chiringuito con las bebidas frescas y unos
-        buenos pinchos que como es costumbre por aquí no se cobran. Sin duda es
-        un buen día para disfrutar de los caballos, mulos y burros.</font></b><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="150" height="117" background="images/pueblo_desde_pena_avion_nieve.jpg"><!--mstheme--><font face="book antiqua,times new roman,times">&nbsp;<!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="150" height="54" style="border: 7 solid #FF0000"><!--mstheme--><font face="book antiqua,times new roman,times"><b><font face="Calligraph421 BT" color="#FFFFFF" size="4">Fiesta
-        del caballo</font></b><!--mstheme--></font></td>
-      <td width="497" height="145" rowspan="2" style="border: 7 solid #FF0000"><!--mstheme--><font face="book antiqua,times new roman,times"><b><font face="Calligraph421 BT" color="#FFFFFF" size="2">A
-        primeros de Septiembre, en fin de semana, sin fecha fija se celebra esta
-        fiesta concentración de caballos. Acuden de todos los alrededores a
-        pasar un día en el que el protagonista absoluto es el caballo. Se
-        celebran concursos de doma, premios para los jinetes más jóvenes,
-        premios para el mejor engalanado,...</font></b><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="150" height="79" background="images/viga.jpg"><!--mstheme--><font face="book antiqua,times new roman,times">&nbsp;<!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="150" height="72" style="border: 7 solid #FF0000"><!--mstheme--><font face="book antiqua,times new roman,times"><b><font face="Calligraph421 BT" size="4" color="#FFFFFF">14
-        de Septiembre, Cristo de la Victoria</font></b><!--mstheme--></font></td>
-      <td width="497" height="207" rowspan="2" style="border: 7 solid #FF0000"><!--mstheme--><font face="book antiqua,times new roman,times"><b><font face="Calligraph421 BT" color="#FFFFFF" size="2">Sin
-        duda la fiesta más importante y más celebrada&nbsp; de Casa del Monte.
-        La diversión está garantizada desde el primero hasta el último día
-        (suelen durar cinco días). Es celebrado en la parte alta del pueblo,
-        amenizado por verbenas en la Plaza de los Morales, y plagado de peñas
-        en las que puede disfrutar de la compañía de los lugareños a las que
-        bien seguro le invitaran. Por la mañana la charanga va despertando al
-        pueblo desde bien pronto acompañada de todos los que aún tienen ganas
-        de fiesta, las vecinas sacan la botella de aguardiente, gloria y una
-        buena bandeja de dulces para dar fuerzas a los que aguantan, sin prisa
-        de irse a dormir.</font> </b><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="150" height="123" background="images/piscina_con_chiringuito_desde_abajo.jpg"><!--mstheme--><font face="book antiqua,times new roman,times">&nbsp;<!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="150" height="44" style="border: 7 solid #FF0000"><!--mstheme--><font face="book antiqua,times new roman,times"><b><font size="4" face="Calligraph421 BT" color="#FFFFFF">La
-        Chiquitía</font></b><!--mstheme--></font></td>
-      <td width="497" height="146" rowspan="2" style="border: 7 solid #FF0000"><!--mstheme--><font face="book antiqua,times new roman,times"><b><font color="#FFFFFF" size="2" face="Calligraph421 BT">El
-        uno y dos de noviembre se celebra la festividad de todos los Santos y de
-        lo Difuntos, durante este día otoñal hay que ir a asar las castañas
-        para celebrarlo, las castañas asadas son los &quot;calbotes&quot;,
-        además de estos se llena la mochila de frutas del tiempo y de frutos
-        secos, higos secos y un buen vino de pitarra de la cosecha del año, a
-        todo esto se le llama la chiquitía.</font></b><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="150" height="90" background="images/cerezas.jpg"><!--mstheme--><font face="book antiqua,times new roman,times">&nbsp;<!--mstheme--></font></td>
-    </tr>
-  </table><!--mstheme--><font face="book antiqua,times new roman,times"></center>
-</div>
-&nbsp;<!--mstheme--></font><!--msnavigation--></td></tr><!--msnavigation--></table></body>
+  <main>
+    <div class="fiestas-grid">
 
+      <!-- 20 de Enero -->
+      <article class="fiesta-card">
+        <div class="fiesta-img-wrapper">
+          <span class="fecha-badge">20 de Enero</span>
+          <img src="images/calbotero_13.jpg" alt="Santos Patrones San Fabián y San Sebastián" loading="lazy">
+        </div>
+        <div class="fiesta-content">
+          <h2>San Fabián y San Sebastián</h2>
+          <p>En este día se celebra la fiesta de los Santos Patrones de la Iglesia Parroquial. Como tradición, cada año corresponde a 4 vecinos ser mayordomos, teniendo el derecho de sacar y meter las andas de los Patrones de la iglesia, llevarlos en procesión por el pueblo y ofrecer un convite al que están invitados todos los vecinos.</p>
+          <p>Siguiendo un orden predeterminado desde hace siglos, el turno corresponde a dos vecinos de ambos lados de la calle por la que discurre la vez. Las cuadras o casillas no cuentan, solo las viviendas habitadas (o que lo estuvieron); si la casa es alquilada, la fiesta la celebra el morador aunque no sea el propietario.</p>
+        </div>
+      </article>
+
+      <!-- 2 de Febrero -->
+      <article class="fiesta-card">
+        <div class="fiesta-img-wrapper">
+          <span class="fecha-badge">2 de Febrero</span>
+          <img src="images/cascada_madrigala_color.jpg" alt="Día de las Candelas" loading="lazy">
+        </div>
+        <div class="fiesta-content">
+          <h2>Día de las Candelas</h2>
+          <p>Procesión en honor a la Candelaria cuya misión es bendecir a los niños bautizados el año anterior. Las madres procesionan con sus hijos alrededor de la iglesia portando una vela encendida.</p>
+          <div class="nota-tradicion">
+            <strong>Dicho popular:</strong> Se dice que si la vela no se apaga durante la procesión, ese año se secarán bien los higos.
+          </div>
+        </div>
+      </article>
+
+      <!-- Carnavales -->
+      <article class="fiesta-card">
+        <div class="fiesta-img-wrapper">
+          <span class="fecha-badge">Febrero / Marzo</span>
+          <img src="images/chorro_de_agua.jpg" alt="Carnavales y Entierro de la Sardina" loading="lazy">
+        </div>
+        <div class="fiesta-content">
+          <h2>Carnavales</h2>
+          <p>Celebrados durante el Domingo, Lunes, Martes y Miércoles de Ceniza con el entierro de la sardina; una tradición que ni siquiera la prohibición del régimen franquista logró detener. Hoy las mujeres son las auténticas protagonistas, preparando sus trajes durante semanas con poca inversión y mucha imaginación.</p>
+          <p>Se disfrazan domingo, lunes y martes. A las cinco de la tarde comienza el desfile acompañado de charanga hasta terminar en la Plaza de los Morales. El Miércoles de Ceniza se entierra la sardina entre llantos que desaparecen al llegar las sardinas asadas y el chocolate o las migas.</p>
+          <div class="nota-tradicion">
+            <strong>Gastronomía típica:</strong> En estas fechas las patatas escabechadas y las roscas fritas no pueden faltar en ninguna casa.
+          </div>
+        </div>
+      </article>
+
+      <!-- Semana Santa y Quintos -->
+      <article class="fiesta-card">
+        <div class="fiesta-img-wrapper">
+          <span class="fecha-badge">Semana Santa</span>
+          <img src="images/campanario_desde_piedra_labradas.jpg" alt="Semana Santa y Quintos" loading="lazy">
+        </div>
+        <div class="fiesta-content">
+          <h2>Semana Santa y Los Quintos</h2>
+          <p>Además de los pasos procesionales, aquí reina la tranquilidad y la explosión de la primavera. Por estas fechas los quintos celebran la Quinta paseando un macho cabrío adornado con campanillos, recorriendo los bares y rondando por las noches con la serenata. El miércoles piden por todo el pueblo recogiendo chorizos, huevos y dinero para su casa de reunión.</p>
+          <p>Durante todo el año de su quinta tienen el derecho y la obligación de cobrar «el piso» a los forasteros que se echan novia en el pueblo; si no pagan, corren el peligro de acabar en el pilón.</p>
+          <div class="nota-tradicion">
+            <strong>Domingo de Pascua:</strong> El día más esperado está destinado a salir al campo para comer el hornazo y el bollo con amigos y familiares.
+          </div>
+        </div>
+      </article>
+
+      <!-- San Marcos -->
+      <article class="fiesta-card">
+        <div class="fiesta-img-wrapper">
+          <span class="fecha-badge">25 de Abril</span>
+          <img src="images/fondo_azul.jpg" alt="Festividad de San Marcos" loading="lazy">
+        </div>
+        <div class="fiesta-content">
+          <h2>San Marcos (Patrón de la Cooperativa)</h2>
+          <p>Durante cuatro días consecutivos se celebra esta festividad con verbenas nocturnas hasta altas horas de la madrugada en el local de la Cooperativa. El primer día todos los habitantes y visitantes son invitados al convite que ofrece la Cooperativa San Marcos (se aconseja no hacer comida en casa ese día). Las peñas comienzan aquí su actividad como antesala de septiembre.</p>
+          <div class="nota-tradicion">
+            <strong>Curiosidad histórica (1659–1753):</strong> La antigua cofradía de San Marcos bendecía un buey en la iglesia, lo llevaba a misa y lo introducía en cada casa del pueblo para bendecirlas. Si el animal se negaba a entrar en una vivienda, se auguraba una desgracia para sus moradores. La costumbre se prohibió definitivamente en 1753.
+          </div>
+        </div>
+      </article>
+
+      <!-- Feria 1 de Septiembre -->
+      <article class="fiesta-card">
+        <div class="fiesta-img-wrapper">
+          <span class="fecha-badge">1 de Septiembre</span>
+          <img src="images/pueblo_desde_pena_avion_nieve.jpg" alt="Feria ganadera en la Cañada Leonesa" loading="lazy">
+        </div>
+        <div class="fiesta-content">
+          <h2>Feria de Ganado</h2>
+          <p>Por la mañana, en el paraje de la Torre —en plena Cañada Leonesa que atraviesa el término de sur a norte—, se reúnen caballos, mulos y burros tanto para su compraventa como para pasear y lucir sus mejores galas. No falta el chiringuito con bebidas frescas y buenos pinchos que, como dicta la costumbre local, no se cobran.</p>
+        </div>
+      </article>
+
+      <!-- Fiesta del Caballo -->
+      <article class="fiesta-card">
+        <div class="fiesta-img-wrapper">
+          <span class="fecha-badge">Principios de Septiembre</span>
+          <img src="images/viga.jpg" alt="Fiesta del Caballo" loading="lazy">
+        </div>
+        <div class="fiesta-content">
+          <h2>Fiesta del Caballo</h2>
+          <p>Celebrada en fin de semana (sin fecha fija) a principios de septiembre, esta concentración ecuestre reúne a aficionados de todos los alrededores. El caballo es el protagonista absoluto con concursos de doma, premios para los jinetes más jóvenes y galardones al ejemplar mejor engalanado.</p>
+        </div>
+      </article>
+
+      <!-- Cristo de la Victoria -->
+      <article class="fiesta-card">
+        <div class="fiesta-img-wrapper">
+          <span class="fecha-badge">14 de Septiembre</span>
+          <img src="images/piscina_con_chiringuito_desde_abajo.jpg" alt="Fiestas del Cristo de la Victoria" loading="lazy">
+        </div>
+        <div class="fiesta-content">
+          <h2>Cristo de la Victoria</h2>
+          <p>Sin duda, la fiesta más importante y celebrada de Casa del Monte, con cinco días de diversión garantizada en la parte alta del pueblo. Está amenizada por verbenas en la Plaza de los Morales y repleta de peñas abiertas donde disfrutar de la hospitalidad de los lugareños.</p>
+          <p>Por la mañana, la charanga despierta al pueblo desde bien temprano acompañada de los más trasnochadores, mientras las vecinas sacan la botella de aguardiente, gloria y bandejas de dulces para reponer fuerzas.</p>
+        </div>
+      </article>
+
+      <!-- La Chiquitía -->
+      <article class="fiesta-card">
+        <div class="fiesta-img-wrapper">
+          <span class="fecha-badge">1 y 2 de Noviembre</span>
+          <img src="images/cerezas.jpg" alt="La Chiquitía y calbotes" loading="lazy">
+        </div>
+        <div class="fiesta-content">
+          <h2>La Chiquitía</h2>
+          <p>Con motivo de Todos los Santos y los Difuntos, esta jornada otoñal invita a salir a asar castañas («calbotes»). La mochila se llena de frutas del tiempo, frutos secos, higos secos y un buen vino de pitarra de la cosecha del año: a toda esta merienda tradicional se la conoce como <em>La Chiquitía</em>.</p>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>Fiestas y Tradiciones · Casa del Monte</p>
+  </footer>
+
+</body>
 </html>

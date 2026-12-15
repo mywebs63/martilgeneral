@@ -1,113 +1,271 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="es">
 <head>
-<meta http-equiv="content-type" content="text/html; charset=UTF-8" >
-<title>SERVICIOS</title>
-<meta name="generator" content="Bluefish 2.2.11" >
-<meta name="ProgId" content="FrontPage.Editor.Document">
-<meta name="Microsoft Theme" content="expeditn 0110, default">
-<meta name="Microsoft Border" content="t, default">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servicios Municipales</title>
+  <style>
+    :root {
+      --bg-color: #fdfbf7;
+      --card-bg: #ffffff;
+      --primary: #7c2d12;       /* Granate/marrón cálido inspirado en el original */
+      --primary-light: #fff7ed;
+      --accent: #c2410c;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 3rem;
+    }
+
+    header {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 2rem 1rem;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-size: 1.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      margin-top: 0.35rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem;
+    }
+
+    /* Barra de búsqueda rápida */
+    .search-box {
+      margin-bottom: 1.5rem;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      font-size: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card-bg);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    /* Cuadrícula responsiva (1 columna en móvil, 2-3 en pantallas grandes) */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 1.15rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .service-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .service-title a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .service-title a:hover {
+      color: var(--primary);
+    }
+
+    .service-location {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+  </style>
 </head>
+<body>
 
-<body bgcolor="#FFFFCC" text="#000000" link="#993300" vlink="#CC3300" alink="#FF6633"><!--msnavigation--><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td><!--mstheme--><font face="book antiqua,times new roman,times">
-<p align="center"><font size="6"><strong>
-<img src="_derived/SERVICIOS.htm_cmp_expeditn110_bnr.gif" width="600" height="60" border="0" alt="SERVICIOS"></strong></font><br>
-&nbsp;</p>
-<script src="xaramenu.js"></script><script Webstyle4 src="Xara/las_estaciones.js"></script><noscript><img src="Xara/LAS_ESTACIONES.gif?0064E6CF" editor="Webstyle4"></noscript>
-<p align="center">&nbsp;</p>
+  <header>
+    <h1>Servicios</h1>
+    <p>Guía de atención, instalaciones y transporte del municipio</p>
+  </header>
 
-<!--mstheme--></font></td></tr><!--msnavigation--></table><!--msnavigation--><table dir="ltr" border="0" cellpadding="0" cellspacing="0" width="100%"><tr><!--msnavigation--><td valign="top"><!--mstheme--><font face="book antiqua,times new roman,times">&nbsp;
-<div align="center">
-  <center><!--mstheme--></font><table border="4" width="621" height="85" bordercolordark="#663300" bordercolorlight="#663300">
-    <tr>
-      <td width="299" height="27" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b>Pista polideportiva.&nbsp;</b></font><!--mstheme--></font></td>
-      <td width="300" height="27" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b>Carretera
-        de Segura.</b></font><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="299" height="31" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b>Consultorio médico.</b></font><!--mstheme--></font></td>
-      <td width="300" height="31" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b>&nbsp;Calle
-        Caballero.</b></font><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="299" height="32" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b><a href="ATRACTIVOS%20TURISTICOS.htm">Piscina natural completamente gratis</a></b></font><!--mstheme--></font></td>
-      <td width="300" height="32" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="299" height="26" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b><a href="EMPRESAS.htm">Farmacia.</a></b></font><!--mstheme--></font></td>
-      <td width="300" height="26" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b>&nbsp;Barrio
-        San Marcos</b></font><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="299" height="26" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b>Psicólogo.&nbsp;</b></font><!--mstheme--></font></td>
-      <td width="300" height="26" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b>Ayuntamiento.</b></font><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="299" height="26" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b>Asistente social.&nbsp;</b></font><!--mstheme--></font></td>
-      <td width="300" height="26" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b>Ayuntamiento.</b></font><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="299" height="26" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b>Agente de desarrollo local.&nbsp;</b></font><!--mstheme--></font></td>
-      <td width="300" height="26" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b>Ayuntamiento.</b></font><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="299" height="26" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b>Hogar del pensionista.&nbsp;</b></font><!--mstheme--></font></td>
-      <td width="300" height="26" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b>Gabriel
-        y Galán</b></font><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="299" height="26" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b>Residencia de ancianos.</b></font><!--mstheme--></font></td>
-      <td width="300" height="26" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b>&nbsp;Plaza
-        de España.</b></font><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="299" height="26" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b>Biblioteca.&nbsp;</b></font><!--mstheme--></font></td>
-      <td width="300" height="26" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b>Plaza
-        de España.</b></font><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="299" height="26" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b>Salón cultural.&nbsp;</b></font><!--mstheme--></font></td>
-      <td width="300" height="26" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b>Plaza
-        de España</b></font><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="299" height="26" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b>Recibo del agua 500 pesetas año</b></font><!--mstheme--></font></td>
-      <td width="300" height="26" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="300" height="26" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b><a href="ALOJAMIENTOS.htm">Alojamientos</a>, casa rural,
-        casas de alquiler, albergue.</b></font><!--mstheme--></font></td>
-      <td width="299" height="26" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="300" height="26" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b>Banco.&nbsp;</b></font><!--mstheme--></font></td>
-      <td width="299" height="26" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b>Avenida
-        del Ambroz</b></font><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="300" height="26" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b>Prensa diaria.
-        </b></font><!--mstheme--></font></td>
-      <td width="299" height="26" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b>Avenida
-        del Ambroz</b></font><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="300" height="26" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b>Servicios
-        religiosos, todos los día a las 9:30</b></font><!--mstheme--></font></td>
-      <td width="299" height="26" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b>Plaza
-        de España</b></font><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="300" height="26" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b>Línea
-        de autobuses Badajoz País Vasco</b></font><!--mstheme--></font></td>
-      <td width="299" height="26" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><!--mstheme--></font></td>
-    </tr>
-    <tr>
-      <td width="300" height="47" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><font face="Calligraph421 BT" color="#800000"><b>Taxis
-        y microbuses.</b></font><!--mstheme--></font></td>
-      <td width="299" height="47" align="center"><!--mstheme--><font face="book antiqua,times new roman,times"><!--mstheme--></font></td>
-    </tr>
-  </table><!--mstheme--><font face="book antiqua,times new roman,times"></center>
-</div>
-&nbsp;<!--mstheme--></font><!--msnavigation--></td></tr><!--msnavigation--></table></body>
+  <main class="container">
+    <div class="search-box">
+      <input type="search" id="searchInput" placeholder="Buscar servicio o ubicación (ej. Farmacia, Ayuntamiento, Plaza...)" aria-label="Buscar servicio">
+    </div>
 
+    <section class="services-grid" id="servicesList">
+      <article class="card">
+        <div class="service-title">Pista polideportiva</div>
+        <div class="service-location">📍 Carretera de Segura</div>
+      </article>
+
+      <article class="card">
+        <div class="service-title">Consultorio médico</div>
+        <div class="service-location">📍 Calle Caballero</div>
+      </article>
+
+      <article class="card">
+        <div class="service-title">
+          <a href="ATRACTIVOS%20TURISTICOS.htm">Piscina natural completamente gratis</a>
+        </div>
+        <span class="badge">Ver atractivos turísticos →</span>
+      </article>
+
+      <article class="card">
+        <div class="service-title">
+          <a href="EMPRESAS.htm">Farmacia</a>
+        </div>
+        <div class="service-location">📍 Barrio San Marcos</div>
+      </article>
+
+      <article class="card">
+        <div class="service-title">Psicólogo</div>
+        <div class="service-location">📍 Ayuntamiento</div>
+      </article>
+
+      <article class="card">
+        <div class="service-title">Asistente social</div>
+        <div class="service-location">📍 Ayuntamiento</div>
+      </article>
+
+      <article class="card">
+        <div class="service-title">Agente de desarrollo local</div>
+        <div class="service-location">📍 Ayuntamiento</div>
+      </article>
+
+      <article class="card">
+        <div class="service-title">Hogar del pensionista</div>
+        <div class="service-location">📍 Gabriel y Galán</div>
+      </article>
+
+      <article class="card">
+        <div class="service-title">Residencia de ancianos</div>
+        <div class="service-location">📍 Plaza de España</div>
+      </article>
+
+      <article class="card">
+        <div class="service-title">Biblioteca</div>
+        <div class="service-location">📍 Plaza de España</div>
+      </article>
+
+      <article class="card">
+        <div class="service-title">Salón cultural</div>
+        <div class="service-location">📍 Plaza de España</div>
+      </article>
+
+      <article class="card">
+        <div class="service-title">Recibo del agua</div>
+        <span class="badge">500 pesetas / año</span>
+      </article>
+
+      <article class="card">
+        <div class="service-title">
+          <a href="ALOJAMIENTOS.htm">Alojamientos</a>
+        </div>
+        <div class="service-location">🏠 Casa rural, casas de alquiler, albergue</div>
+      </article>
+
+      <article class="card">
+        <div class="service-title">Banco</div>
+        <div class="service-location">📍 Avenida del Ambroz</div>
+      </article>
+
+      <article class="card">
+        <div class="service-title">Prensa diaria</div>
+        <div class="service-location">📍 Avenida del Ambroz</div>
+      </article>
+
+      <article class="card">
+        <div class="service-title">Servicios religiosos</div>
+        <div class="service-location">📍 Plaza de España</div>
+        <span class="badge">Todos los días a las 9:30</span>
+      </article>
+
+      <article class="card">
+        <div class="service-title">Línea de autobuses</div>
+        <div class="service-location">🚌 Ruta Badajoz – País Vasco</div>
+      </article>
+
+      <article class="card">
+        <div class="service-title">Taxis y microbuses</div>
+        <div class="service-location">🚕 Transporte local y comarcal</div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    // Filtro instantáneo para facilitar la consulta desde el móvil
+    const searchInput = document.getElementById('searchInput');
+    const cards = document.querySelectorAll('.card');
+
+    searchInput.addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase().trim();
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(term) ? 'flex' : 'none';
+      });
+    });
+  </script>
+
+</body>
 </html>

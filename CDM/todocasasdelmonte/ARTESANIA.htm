@@ -1,40 +1,266 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="es">
 <head>
-<meta http-equiv="content-type" content="text/html; charset=UTF-8" >
-<title>ARTESANIA</title>
-<meta name="generator" content="Bluefish 2.2.11" >
-<meta name="ProgId" content="FrontPage.Editor.Document">
-<meta name="Microsoft Theme" content="expeditn 0110, default">
-<meta name="Microsoft Border" content="t, default">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artesanía</title>
+  <style>
+    :root {
+      --bg-page: #ffffcc;
+      --bg-card: #fffef0;
+      --text-main: #1f1b16;
+      --text-muted: #574b3d;
+      --accent: #993300;
+      --accent-hover: #cc3300;
+      --border-soft: #e6dca8;
+      --shadow-soft: 0 4px 14px rgba(0, 0, 0, 0.06);
+      --radius: 12px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Book Antiqua", Palatino, "Palatino Linotype", Georgia, serif;
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    a:hover, a:focus {
+      color: var(--accent-hover);
+    }
+
+    .site-header {
+      padding: 1.25rem 1rem 0.75rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .banner-img {
+      display: block;
+      max-width: 100%;
+      width: min(600px, 100%);
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .site-title {
+      margin: 0.5rem 0 0;
+      font-size: clamp(1.5rem, 4vw, 2.25rem);
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 2.5rem;
+    }
+
+    .artesanos-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .artesano-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .artesano-nombre {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.15rem, 3vw, 1.4rem);
+      color: var(--accent);
+    }
+
+    .artesano-desc {
+      margin: 0 0 1rem;
+      color: var(--text-main);
+    }
+
+    .galeria {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      align-items: start;
+    }
+
+    .galeria figure {
+      margin: 0;
+      text-align: center;
+    }
+
+    .galeria img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .galeria figcaption {
+      margin-top: 0.35rem;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    @media (min-width: 600px) {
+      .container {
+        padding: 1.75rem 1.5rem 3rem;
+      }
+
+      .artesano-card {
+        padding: 1.5rem;
+      }
+
+      .galeria {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+    }
+
+    @media (min-width: 820px) {
+      .galeria.galeria-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
 </head>
+<body>
+  <header class="site-header">
+    <img
+      class="banner-img"
+      src="_derived/ARTESANIA.htm_cmp_expeditn110_bnr.gif"
+      width="600"
+      height="60"
+      alt="ARTESANIA"
+    >
+    <h1 class="site-title">ARTESANÍA</h1>
+  </header>
 
-<body bgcolor="#FFFFCC" text="#000000" link="#993300" vlink="#CC3300" alink="#FF6633"><!--msnavigation--><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td><!--mstheme--><font face="book antiqua,times new roman,times">
-<p align="center"><font size="6"><strong>
-<img src="_derived/ARTESANIA.htm_cmp_expeditn110_bnr.gif" width="600" height="60" border="0" alt="ARTESANIA"></strong></font><br>
-&nbsp;</p>
-<p align="center">&nbsp;</p>
+  <main class="container">
+    <section class="artesanos-list" aria-label="Listado de artesanos">
+      <article class="artesano-card">
+        <h2 class="artesano-nombre">Luis Miguel Bautista Cervigón</h2>
+        <p class="artesano-desc">
+          Trabaja artesanalmente el cuero, realiza carteras, pitilleras, pulseras,
+          collares, bolsos, yambés...
+        </p>
+        <div class="galeria">
+          <figure>
+            <img
+              src="images/luismi_bolsos_y_cinturon.jpg"
+              alt="Bolsos y cinturón elaborados en cuero"
+              width="328"
+              height="257"
+              loading="lazy"
+            >
+            <figcaption>Bolsos y cinturón elaborados en cuero</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="images/luismi_yambe.jpg"
+              alt="yambé en fase de elaboración"
+              width="268"
+              height="346"
+              loading="lazy"
+            >
+            <figcaption>Yambé en fase de elaboración</figcaption>
+          </figure>
+        </div>
+      </article>
 
-<!--mstheme--></font></td></tr><!--msnavigation--></table><!--msnavigation--><table dir="ltr" border="0" cellpadding="0" cellspacing="0" width="100%"><tr><!--msnavigation--><td valign="top"><!--mstheme--><font face="book antiqua,times new roman,times">
-<p>&nbsp;</p>
-<p>Luis Miguel Bautista Cervigón.</p>
-<p>Trabaja artesanalmente el cuero, realiza carteras, pitilleras, pulseras,
-collares, bolsos, yambés...</p>
-<p><img border="0" src="images/luismi_bolsos_y_cinturon.jpg" alt="Bolsos y cinturón elaborados en cuero" width="328" height="257">&nbsp;
-<img border="0" src="images/luismi_yambe.jpg" alt="yambé en fase de elaboración" width="268" height="346"></p>
-<p>&nbsp;</p>
-<p>Justo Jiménez Rubio.</p>
-<p>Propietario de la panadería artesanal &quot;Mary&quot;, elaboran los dulces
-típicos de la zona, además de pan artesanal.</p>
-<p><img border="0" src="images/bollo_en_cesto_de_mimbre.jpg" width="304" height="258" alt="Bollo, típico de Semana Santa">
-<img border="0" src="images/hornazos.jpg" width="369" height="256" alt="Hornazo, típico de Semana Santa."></p>
-<p>Adrián García García.</p>
-<p>Durante su tiempo libre elabora utensilios de madera, muebles, bustos... </p>
-<p><img border="0" src="images/adrian_escalera.jpg" alt="Útiles, en caja de madera." width="191" height="149">
-<img border="0" src="images/adrian_sillas.jpg" alt="Sillones con decoración típica del artesano." width="248" height="172">
-<img border="0" src="images/adrian_utiles.jpg" width="219" height="205"></p>
-<p>&nbsp;</p>
-<p>Montserrat Sotoca Hernández.</p>
-<p>Elaboración de queso artesanal<!--mstheme--></font><!--msnavigation--></td></tr><!--msnavigation--></table></body>
+      <article class="artesano-card">
+        <h2 class="artesano-nombre">Justo Jiménez Rubio</h2>
+        <p class="artesano-desc">
+          Propietario de la panadería artesanal &ldquo;Mary&rdquo;, elaboran los dulces
+          típicos de la zona, además de pan artesanal.
+        </p>
+        <div class="galeria">
+          <figure>
+            <img
+              src="images/bollo_en_cesto_de_mimbre.jpg"
+              alt="Bollo, típico de Semana Santa"
+              width="304"
+              height="258"
+              loading="lazy"
+            >
+            <figcaption>Bollo, típico de Semana Santa</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="images/hornazos.jpg"
+              alt="Hornazo, típico de Semana Santa."
+              width="369"
+              height="256"
+              loading="lazy"
+            >
+            <figcaption>Hornazo, típico de Semana Santa</figcaption>
+          </figure>
+        </div>
+      </article>
 
+      <article class="artesano-card">
+        <h2 class="artesano-nombre">Adrián García García</h2>
+        <p class="artesano-desc">
+          Durante su tiempo libre elabora utensilios de madera, muebles, bustos...
+        </p>
+        <div class="galeria galeria-3">
+          <figure>
+            <img
+              src="images/adrian_escalera.jpg"
+              alt="Útiles, en caja de madera."
+              width="191"
+              height="149"
+              loading="lazy"
+            >
+            <figcaption>Útiles en caja de madera</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="images/adrian_sillas.jpg"
+              alt="Sillones con decoración típica del artesano."
+              width="248"
+              height="172"
+              loading="lazy"
+            >
+            <figcaption>Sillones con decoración típica del artesano</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="images/adrian_utiles.jpg"
+              alt="Utensilios de madera elaborados por el artesano"
+              width="219"
+              height="205"
+              loading="lazy"
+            >
+            <figcaption>Utensilios de madera</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="artesano-card">
+        <h2 class="artesano-nombre">Montserrat Sotoca Hernández</h2>
+        <p class="artesano-desc">
+          Elaboración de queso artesanal.
+        </p>
+      </article>
+    </section>
+  </main>
+</body>
 </html>
