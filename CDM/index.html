@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casas del Monte</title>
+  <!-- Tipografías modernas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #1b4332;       /* Verde bosque profundo */
+      --primary-hover: #2d6a4f; /* Verde medio para hover */
+      --accent: #d8f3dc;        /* Verde menta suave */
+      --bg-body: #f8f9fa;       /* Fondo neutro claro */
+      --surface: #ffffff;       /* Blanco puro para tarjetas */
+      --text-main: #1f2937;     /* Gris oscuro para lectura */
+      --border: #e5e7eb;
+    }
+
+    /* Reset moderno */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh; /* Se adapta al alto real en navegadores móviles */
+    }
+
+    /* Cabecera moderna tipo barra de navegación */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-subtitle {
+      font-size: 0.9rem;
+      color: #4b5563;
+      font-style: italic;
+    }
+
+    /* Botón optimizado para toque en móvil (mínimo 44px de alto) */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      background-color: var(--primary);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.65rem 1.15rem;
+      border-radius: 9999px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Contenedor principal fluido */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    .iframe-wrapper {
+      flex: 1;
+      background-color: var(--surface);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+    }
+
+    iframe {
+      width: 100%;
+      flex: 1;
+      min-height: 75dvh;
+      border: none;
+      display: block;
+    }
+
+    /* Ajustes específicos para pantallas pequeñas (móviles) */
+    @media (max-width: 640px) {
+      .nav-container {
+        flex-direction: column;
+        text-align: center;
+        padding: 0.75rem 1rem;
+        gap: 0.6rem;
+      }
+
+      .brand {
+        font-size: 1.35rem;
+      }
+
+      .nav-actions {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .btn-primary {
+        width: 100%;
+        max-width: 320px;
+      }
+
+      main {
+        padding: 0.5rem;
+      }
+
+      .iframe-wrapper {
+        border-radius: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="https://martilgeneral.pages.dev/CDM/todocasasdelmonte/todocasas.html" class="brand" target="_blank" rel="noopener noreferrer">
+        Casas del Monte
+      </a>
+
+      <div class="nav-actions">
+        <span class="nav-subtitle">Nuestro pueblo</span>
+        <a href="https://martilgeneral.pages.dev/CDM/todocasasdelmonte/todocasas.html" class="btn-primary" target="_blank" rel="noopener noreferrer">
+          Entrar al portal &rarr;
+        </a>
+      </div>
+    </div>
+  </header>
+
+</body>
+</html>
