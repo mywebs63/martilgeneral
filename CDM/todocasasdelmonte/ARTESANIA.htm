@@ -3,264 +3,2020 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Artesanía</title>
+  <title>Artistas y artesanos - Casas del Monte</title>
+  <!-- Conservamos la ruta base original para que carguen todas tus imágenes -->
+  
+  
   <style>
     :root {
-      --bg-page: #ffffcc;
-      --bg-card: #fffef0;
-      --text-main: #1f1b16;
-      --text-muted: #574b3d;
-      --accent: #993300;
-      --accent-hover: #cc3300;
-      --border-soft: #e6dca8;
-      --shadow-soft: 0 4px 14px rgba(0, 0, 0, 0.06);
-      --radius: 12px;
+      --bg-page: #fdf8fb;
+      --bg-card: #ffffff;
+      --primary: #1a237e;      /* Azul marino elegante */
+      --accent: #8e24aa;       /* Toque morado en honor al fondo original */
+      --accent-soft: #f3e5f5;
+      --text-main: #2d3436;
+      --text-muted: #636e72;
+      --border-color: #ece0f0;
+      --shadow: 0 4px 14px rgba(26, 35, 126, 0.07);
+      --radius: 14px;
     }
 
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      margin: 0;
-      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
-      font-family: "Book Antiqua", Palatino, "Palatino Linotype", Georgia, serif;
-      line-height: 1.6;
+      line-height: 1.65;
       font-size: 16px;
+      -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: var(--accent);
+    /* Cabecera principal */
+    header.hero {
+      background: linear-gradient(135deg, #283593 0%, #6a1b9a 100%);
+      color: #ffffff;
+      text-align: left;
+      padding: 3rem 1.25rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     }
 
-    a:hover, a:focus {
-      color: var(--accent-hover);
+    header.hero h1 {
+      font-size: clamp(1.85rem, 5vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      ;
+      margin-bottom: 0.4rem;
     }
 
-    .site-header {
-      padding: 1.25rem 1rem 0.75rem;
-      text-align: center;
-      border-bottom: 1px solid var(--border-soft);
+    header.hero p {
+      font-size: 1.05rem;
+      opacity: 0.9;
+      font-weight: 400;
     }
 
-    .banner-img {
-      display: block;
-      max-width: 100%;
-      width: min(600px, 100%);
-      height: auto;
-      margin: 0 auto;
-    }
-
-    .site-title {
-      margin: 0.5rem 0 0;
-      font-size: clamp(1.5rem, 4vw, 2.25rem);
-      letter-spacing: 0.08em;
-      color: var(--accent);
-    }
-
+    /* Contenedor centrado */
     .container {
-      width: 100%;
-      max-width: 960px;
+      max-width: 920px;
       margin: 0 auto;
-      padding: 1.25rem 1rem 2.5rem;
+      padding: 0 1rem 3rem;
     }
 
-    .artesanos-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-
-    .artesano-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-soft);
+    /* Tarjetas de sección */
+    .card {
+      background: var(--bg-card);
       border-radius: var(--radius);
-      padding: 1.25rem;
-      box-shadow: var(--shadow-soft);
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
     }
 
-    .artesano-nombre {
-      margin: 0 0 0.4rem;
-      font-size: clamp(1.15rem, 3vw, 1.4rem);
+    /* Bloque de introducción */
+    .intro-card {
+      border-left: 5px solid var(--accent);
+      background: linear-gradient(to right, #ffffff, #fcf6fe);
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--accent-soft);
       color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      ;
+      letter-spacing: 0.06em;
+      padding: 0.3rem 0.75rem;
+      border-radius: 50px;
+      margin-bottom: 0.75rem;
     }
 
-    .artesano-desc {
-      margin: 0 0 1rem;
+    .card h2 {
+      color: var(--primary);
+      font-size: clamp(1.35rem, 3.5vw, 1.75rem);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 1.15rem;
+      display: block;
+    }
+
+    .card p {
+      margin-bottom: 1rem;
       color: var(--text-main);
     }
 
-    .galeria {
+    .card p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    /* Cuadrícula de imágenes adaptable */
+    .gallery {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.85rem;
-      align-items: start;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
     }
 
-    .galeria figure {
-      margin: 0;
-      text-align: center;
+    .gallery.single {
+      grid-template-columns: minmax(0, 520px);
+      justify-content: left;
     }
 
-    .galeria img {
-      display: block;
+    figure {
+      background: #fafafa;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #eeeeee;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    figure img {
       width: 100%;
-      max-width: 100%;
       height: auto;
-      border-radius: 8px;
-      border: 1px solid var(--border-soft);
+      max-height: 360px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
     }
 
-    .galeria figcaption {
-      margin-top: 0.35rem;
-      font-size: 0.875rem;
+    figure:hover img {
+      transform: scale(1.02);
+    }
+
+    figcaption {
+      padding: 0.75rem 0.9rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
+      background-color: #ffffff;
+      border-top: 1px solid #f0f0f0;
+      text-align: left;
+      font-style: italic;
     }
 
-    @media (min-width: 600px) {
-      .container {
-        padding: 1.75rem 1.5rem 3rem;
-      }
-
-      .artesano-card {
-        padding: 1.5rem;
-      }
-
-      .galeria {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1rem;
-      }
+    /* Pie y botón de volver */
+    footer {
+      text-align: left;
+      margin-top: 2.5rem;
     }
 
-    @media (min-width: 820px) {
-      .galeria.galeria-3 {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+    .btn-back {
+      display: inline-flex;
+      align-items: left;
+      gap: 0.5rem;
+      background-color: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.85rem 1.75rem;
+      border-radius: 50px;
+      box-shadow: 0 4px 10px rgba(26, 35, 126, 0.25);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-back:hover {
+      background-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Ajustes finos para pantallas muy pequeñas */
+    @media (max-width: 600px) {
+      header.hero {
+        padding: 2.25rem 1rem;
+      }
+      .card {
+        padding: 1.25rem;
+        margin-bottom: 1.4rem;
+      }
+      figure img {
+        max-height: none; /* Evita recortes en móvil vertical */
       }
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <img
-      class="banner-img"
-      src="_derived/ARTESANIA.htm_cmp_expeditn110_bnr.gif"
-      width="600"
-      height="60"
-      alt="ARTESANIA"
-    >
-    <h1 class="site-title">ARTESANÍA</h1>
+
+  <header class="hero">
+    <h1>Artistas y artesanos</h1>
+    <p>Talento, tradición y creatividad en Casas del Monte</p>
   </header>
 
   <main class="container">
-    <section class="artesanos-list" aria-label="Listado de artesanos">
-      <article class="artesano-card">
-        <h2 class="artesano-nombre">Luis Miguel Bautista Cervigón</h2>
-        <p class="artesano-desc">
-          Trabaja artesanalmente el cuero, realiza carteras, pitilleras, pulseras,
-          collares, bolsos, yambés...
-        </p>
-        <div class="galeria">
-          <figure>
-            <img
-              src="images/luismi_bolsos_y_cinturon.jpg"
-              alt="Bolsos y cinturón elaborados en cuero"
-              width="328"
-              height="257"
-              loading="lazy"
-            >
-            <figcaption>Bolsos y cinturón elaborados en cuero</figcaption>
-          </figure>
-          <figure>
-            <img
-              src="images/luismi_yambe.jpg"
-              alt="yambé en fase de elaboración"
-              width="268"
-              height="346"
-              loading="lazy"
-            >
-            <figcaption>Yambé en fase de elaboración</figcaption>
-          </figure>
-        </div>
-      </article>
 
-      <article class="artesano-card">
-        <h2 class="artesano-nombre">Justo Jiménez Rubio</h2>
-        <p class="artesano-desc">
-          Propietario de la panadería artesanal &ldquo;Mary&rdquo;, elaboran los dulces
-          típicos de la zona, además de pan artesanal.
-        </p>
-        <div class="galeria">
-          <figure>
-            <img
-              src="images/bollo_en_cesto_de_mimbre.jpg"
-              alt="Bollo, típico de Semana Santa"
-              width="304"
-              height="258"
-              loading="lazy"
-            >
-            <figcaption>Bollo, típico de Semana Santa</figcaption>
-          </figure>
-          <figure>
-            <img
-              src="images/hornazos.jpg"
-              alt="Hornazo, típico de Semana Santa."
-              width="369"
-              height="256"
-              loading="lazy"
-            >
-            <figcaption>Hornazo, típico de Semana Santa</figcaption>
-          </figure>
-        </div>
-      </article>
-
-      <article class="artesano-card">
-        <h2 class="artesano-nombre">Adrián García García</h2>
-        <p class="artesano-desc">
-          Durante su tiempo libre elabora utensilios de madera, muebles, bustos...
-        </p>
-        <div class="galeria galeria-3">
-          <figure>
-            <img
-              src="images/adrian_escalera.jpg"
-              alt="Útiles, en caja de madera."
-              width="191"
-              height="149"
-              loading="lazy"
-            >
-            <figcaption>Útiles en caja de madera</figcaption>
-          </figure>
-          <figure>
-            <img
-              src="images/adrian_sillas.jpg"
-              alt="Sillones con decoración típica del artesano."
-              width="248"
-              height="172"
-              loading="lazy"
-            >
-            <figcaption>Sillones con decoración típica del artesano</figcaption>
-          </figure>
-          <figure>
-            <img
-              src="images/adrian_utiles.jpg"
-              alt="Utensilios de madera elaborados por el artesano"
-              width="219"
-              height="205"
-              loading="lazy"
-            >
-            <figcaption>Utensilios de madera</figcaption>
-          </figure>
-        </div>
-      </article>
-
-      <article class="artesano-card">
-        <h2 class="artesano-nombre">Montserrat Sotoca Hernández</h2>
-        <p class="artesano-desc">
-          Elaboración de queso artesanal.
-        </p>
-      </article>
+    <!-- INTRODUCCIÓN -->
+    <section class="card intro-card">
+      <span class="badge">Introducción</span>
+      <p>A pesar de no ser un pueblo con una tradición artesana en alguna de las materias en la que se desenvuelve la artesanía, sí contamos con algunas buenas manos capaces de transformar algo sin forma en algo bello o, en su caso, en algo agradable al paladar.</p>
+      <p>Debemos diferenciar entre <strong>artesano</strong> y <strong>artista</strong>: mientras el primero, al trabajar los materiales, obtiene un producto final con funcionalidad al que le da su toque personal (muebles, quesos, carteras, etc.) a partir de los cuales obtendrá unos ingresos, el artista traslada a través de sus manos los sentimientos a la obra artística —sin funcionalidad en la mayoría de los casos—, cuyo objetivo final es que los demás sientan y perciban lo mismo que ha querido plasmar en la escultura, pintura o literatura.</p>
     </section>
+    
+    
+    
+      <!-- Autora 1 -->
+      <section id="pilar" class="card">
+        <h2 class="author-name">Pilar González Iglesias</h2>
+<br>
+        <article class="poem">
+          <h3 class="poem-title">A los Mártires Benditos</h3>
+          <div class="stanza">
+            <p>Glorioso San Sebastián</p>
+            <p>Ilustre mártir de Cristo</p>
+            <p>Pedid al Señor nos libre</p>
+            <p>De la peste y sus peligros</p>
+          </div>
+          <div class="stanza">
+            <p>Narbona te dio tu cuna</p>
+            <p>De nobles padres nacido</p>
+            <p>De fortuna y porvenir</p>
+            <p>Inmenso te ofreció el siglo</p>
+          </div>
+          <div class="stanza">
+            <p>En santo temor de Dios</p>
+            <p>Desde la infancia instruido</p>
+            <p>Tu juventud consagraste</p>
+            <p>Al militar ejercicio</p>
+          </div>
+          <div class="stanza">
+            <p>Pedid al Señor nos libre</p>
+            <p>De la peste y sus peligros</p>
+          </div>
+          <div class="stanza">
+            <p>Cuando intenta ------</p>
+            <p>En tan bárbaro delirio</p>
+            <p>Borrar con sangre el nombre</p>
+            <p>Reluciente cristianismo</p>
+          </div>
+          <div class="stanza">
+            <p>A las cárceles corriste</p>
+            <p>Desafiando peligros</p>
+            <p>A consolar los cristianos</p>
+            <p>A animarlos al martirio</p>
+          </div>
+          <div class="stanza">
+            <p>Los flechazos de tu guardia</p>
+            <p>De tu venganza ministro</p>
+            <p>Tu hermoso cuerpo destrozan</p>
+            <p>Con sus acerados tiros</p>
+          </div>
+          <div class="stanza">
+            <p>Pero bajo la coraza</p>
+            <p>De un capitán aguerrido</p>
+            <p>Latía tu corazón</p>
+            <p>Ardiendo en la fe de Cristo</p>
+          </div>
+        </article>
+<br>
+        <article class="poem">
+          <h3 class="poem-title">Jota de los Conquistadores</h3>
+          <div class="stanza">
+            <p>La Virgen de Guadalupe</p>
+            <p>Que Extremadura venera</p>
+            <p>Fue con los conquistadores</p>
+            <p>Capitana y misionera</p>
+          </div>
+          <div class="stanza">
+            <p>A la Virgen morena</p>
+            <p>De Guadalupe</p>
+            <p>A la Virgen la quiero</p>
+            <p>Desde que supe</p>
+            <p>Desde que supe amar</p>
+            <p>Desde que supe.</p>
+            <p>A la Virgen morena de Guadalupe</p>
+          </div>
+          <div class="stanza">
+            <p>Como brillan en el cielo</p>
+            <p>Por las noches las estrellas</p>
+            <p>Brillan tus ojos divinos</p>
+            <p>En tu carita morena</p>
+          </div>
+          <div class="stanza">
+            <p>A la Virgen morena</p>
+          </div>
+          <div class="stanza">
+            <p><strong>LAS ......</strong></p>
+          </div>
+          <div class="stanza">
+            <p>Cuando la zorra sale</p>
+            <p>Llena de polvo</p>
+            <p>Señal de que ha dormido</p>
+            <p>Con algún zorro</p>
+          </div>
+          <div class="stanza">
+            <p>Ay charanga</p>
+            <p>Charanguelita del alma</p>
+            <p>.......... eres</p>
+            <p>Pero vaya</p>
+          </div>
+          <div class="stanza">
+            <p>La charanga chica</p>
+            <p>Dice a la grande</p>
+            <p>Cuántos charanguelitos</p>
+            <p>Tiene tu padre</p>
+          </div>
+          <p class="chorus-label">— Estribillo —</p>
+          <div class="stanza">
+            <p>Dicen que no me quieres</p>
+            <p>Ya me has querido</p>
+            <p>Váyase lo ganado</p>
+            <p>Por lo perdido</p>
+          </div>
+          <p class="chorus-label">— Estribillo —</p>
+        </article>
+      </section>
+
+      <!-- Autoras 2 -->
+      <section id="pilar-flora" class="card">
+        <h2 class="author-name">Pilar González Iglesias y Flora García Hernández</h2>
+<br>
+        <article class="poem">
+          <h3 class="poem-title">Canción del Cristo de la Victoria</h3>
+          <div class="stanza">
+            <p>Abrimos las puertas</p>
+            <p>De esta iglesia celestial</p>
+            <p>Que al Cristo de la Victoria</p>
+            <p>Venimos a visitar</p>
+          </div>
+          <div class="stanza">
+            <p>Cuando entramos en la Iglesia</p>
+            <p>Tomamos agua bendita</p>
+            <p>Y el Cristo de la Victoria</p>
+            <p>Nuestra fe nos purifica</p>
+          </div>
+          <div class="stanza">
+            <p>Hoy venimos a cantar</p>
+            <p>Al Cristo de la Victoria</p>
+            <p>Y en nuestro canto narrar</p>
+            <p>Referencia de su historia</p>
+          </div>
+          <div class="stanza">
+            <p>Un varón de este lugar</p>
+            <p>Que Dios le tenga en la gloria</p>
+            <p>Se quiso inmortalizar</p>
+            <p>Con una acción meritoria</p>
+          </div>
+          <div class="stanza">
+            <p>Nunca en su vida pintó</p>
+            <p>Ni escultura había estudiado</p>
+            <p>El que esta imagen formó</p>
+            <p>Del mismo Dios inspirado</p>
+          </div>
+          <div class="stanza">
+            <p>En procesión lo sacó</p>
+            <p>Y en este templo instalado</p>
+            <p>El pueblo le proclamó</p>
+            <p>Su protector y abogado</p>
+          </div>
+          <div class="stanza">
+            <p>Un devoto vino a orar</p>
+            <p>Y observó su mal estado</p>
+            <p>Le ha mandado a restaurar</p>
+            <p>De una santa fe animado</p>
+          </div>
+          <div class="stanza">
+            <p>Desde los cielos bajaste</p>
+            <p>Y este pueblo es vuestro reino</p>
+            <p>Cuántos milagros obraste</p>
+          </div>
+          <div class="stanza">
+            <p>Mozos que lleváis el ramo</p>
+            <p>Llevarlo con alegría</p>
+            <p>Que el Cristo de la Victoria</p>
+            <p>Se le ofrece en este día</p>
+          </div>
+          <div class="stanza">
+            <p>Este ramo te dedican</p>
+            <p>Tus devotos con fervor</p>
+            <p>Le recibáis su súplica</p>
+            <p>Como una ofrenda de amor</p>
+          </div>
+          <div class="stanza">
+            <p>Esta misión concluimos</p>
+            <p>Llena de grata emoción</p>
+            <p>Y al párroco le pedimos</p>
+            <p>Que nos dé su bendición</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Autora 3 -->
+      <section id="alicia" class="card">
+        <h2 class="author-name">Alicia Sánchez Granado</h2>
+        <p class="author-bio">Jubilada, dedica parte de su tiempo a la composición de poesías. En ellas refleja un sentimiento religioso sencillo sin misticismo alguno, un profundo respeto hacia el campo y hacia aquellos que lo trabajan, lanzando duras críticas para los que no aprecian y no pagan el sudor del agricultor. Algunas de sus composiciones están dedicadas a momentos cotidianos de la vida diaria.</p>
+
+<br>
+        <article class="poem">
+          <h3 class="poem-title">Los Calvotes</h3>
+          <div class="stanza">
+            <p>Aquí nos hemos juntado</p>
+            <p>Todas las vecinas mías</p>
+            <p>Para asar las castañas</p>
+            <p>En amor y compañía</p>
+          </div>
+          <div class="stanza">
+            <p>Rosa, mete más leña</p>
+            <p>Que las podamos asar</p>
+            <p>¡Alicia!, dale vueltas al calvotero</p>
+            <p>Que se te van a quemar</p>
+          </div>
+          <div class="stanza">
+            <p>Ya tratamos de comer</p>
+            <p>Los calvotes bien asados,</p>
+            <p>Con los traguitos de vino</p>
+            <p>Que Valerio ha preparado</p>
+          </div>
+          <div class="stanza">
+            <p>La jarrita va y viene</p>
+            <p>Como una pluma en el viento</p>
+            <p>Bebiéndonos el vinillo</p>
+            <p>Y poniéndonos contentos</p>
+          </div>
+          <div class="stanza">
+            <p>¡Margarita!, trae la jarra,</p>
+            <p>Esperanza bebe ya</p>
+            <p>¡Angélica!, no bebas tanto</p>
+            <p>Que te vas a emborrachar</p>
+          </div>
+          <div class="stanza">
+            <p>Qué bonita es la amistad</p>
+            <p>Qué bonito es el amor</p>
+            <p>Qué bonito es quererse</p>
+            <p>Como a todas os quiero yo.</p>
+          </div>
+          <div class="stanza">
+            <p>Que otro año nos juntemos</p>
+            <p>Con la salud de este año</p>
+            <p>Que Valerio nos las traiga</p>
+            <p>Y nosotras las comamos</p>
+          </div>
+        </article>
+<br>
+        <article class="poem">
+          <h3 class="poem-title">Mi profesión: Campesina</h3>
+          <div class="stanza">
+            <p>Para todo el que lea</p>
+            <p>Mis poesías aquí escritas</p>
+            <p>En ellas encontrará</p>
+            <p>La verdad de nuestra vida</p>
+          </div>
+          <div class="stanza">
+            <p>En ellas puse cariño</p>
+            <p>En ellas todo mi amor,</p>
+            <p>Que pase un rato agradable</p>
+            <p>Esa es toda mi intención</p>
+          </div>
+          <div class="stanza">
+            <p>Para que sepan ustedes</p>
+            <p>Las poesías quién ha escrito</p>
+            <p>Alicia Sánchez, me llamo,</p>
+            <p>Y vivo en un pueblecito.</p>
+          </div>
+          <div class="stanza">
+            <p>Al norte de Extremadura</p>
+            <p>Mi pueblo allí se fundó</p>
+            <p>Entre montañas muy altas</p>
+            <p>Para estar cerca de Dios</p>
+          </div>
+          <div class="stanza">
+            <p>Mi profesión campesina</p>
+            <p>De campesinos nací</p>
+            <p>Qué dulce nombre este nombre</p>
+            
+            
+            <p class="msonormal" align="left" style="text-align: left;">
+<span >que suena dentro de mi</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >casas del monte se llama</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >el pueblo que me vio nacer</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >de la provincia de cáceres</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >por si quiere usted saber</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que le sean de su agrado</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >lo que usted va a leer</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >esta que escribe le desea</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >mucho amor, paz y bien</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<h1 align="left" style="text-align: left"><font color="#ff0000">
+<span style="font-size: 12.0pt; font-family: times new roman; ">
+Canción de cuna</span></font></h1>
+<p class="msonormal" align="left" style="text-align: left">
+<span >capullito que has nacido</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >en primavera</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que el señor te bendiga</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >¡bendita seas¡</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >golondrinas que cantáis</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >por los aleros</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >cantar bajito</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que está durmiendo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >la mi niñita</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >de los ojos negros</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >esta nana te canta</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >tu madre amada</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >los pajaritos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >también te cantan</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >cuando nace el dia</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y despunta el alba</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >duerme niñita</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >sueños dorados</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que tu mamita</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >te está velando</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<h1 align="left" style="text-align: left"><font color="#ff0000">
+<span style="font-size: 12.0pt; font-family: times new roman; ">
+El sembrador</span></font></h1>
+<p class="msonormal" align="left" style="text-align: left">
+<span >en el silencio del campo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >trabajaba un campesino</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >alegre con su trabajo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y feliz con su destino</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >ya llegó la sementera</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >¡campesinos¡ a sembrar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >esos granitos de trigo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que con amor y cariño</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >tú lo harás fructificar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >esa semilla que pone</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >en el surco el sembrador</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >es un rayo de esperanza</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que él cultiva con amor</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >entre sus labios benditos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >él murmura una canción</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que estas siembras que yo hago</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >me las bendiga el señor</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >entre rojas amapolas</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >el trigal ya va creciendo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >el sembrador la acaricia</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y el aire lo está meciendo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >canta, campesino, canta,</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >echa tus penas al viento</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >en tu pecho hay amores</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >en el cantar, sentimientos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y feliz con su destino</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >va segando el segador</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >muchas espigas doradas</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que dios le multiplicó</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >alza los ojos al cielo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y -------- alegría</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >gracias, señor, que me has dado</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >nuestro pan de cada dia</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >al terminar la jornada</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >un estribillo se oyó</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >es la canción que cantaba</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >este afanado segador</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >arre borriquito arre</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que el sol ya se va a poner</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y en casa me está esperando</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >el amor de una mujer</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >ese amor tan dulce y limpio</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que la campesina tiene</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >es como el aire que baja</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >tan puro como la nieve</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >aquí les he contado ya</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >la vida de un campesino</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que trabaja en el silencio</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y es feliz con su destino</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<h1 align="left" style="text-align: left"><font color="#ff0000">
+<span style="font-size: 12.0pt; font-family: times new roman; ">
+Mes de mayo consagrado a maria</span></font></h1>
+<p class="msonormal" align="left" style="text-align: left">
+<span >ha venido el mes de mayo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >vestido de bellas flores</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >consagrado a maria</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >la reina de los amores</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >déjame virgen maria</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que te cante con amor</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >estas canciones que traigo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >dentro de mi corazón</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >deja que te cante</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >virgen maria</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >las flores de mayo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >con alegría</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >aquí te traigo maria</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >las flores de mi jardín</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >son humildes y sencillas</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >como te gustan a ti</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >eres tan bella maria</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >madre del divino amor</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que las flores que te traigo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >no tienen comparación</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span ><br>
+en este manojito</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que yo recogí</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >traigo muchas flores</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >todas para ti</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >traigo rosas rojas</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >amarillas y rosadas</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >también chiringuillas</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >todas perfumadas</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y unos pensamientos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >amarillos y rojos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y azucenas blancas</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que son un tesoro</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >aquí te las dejo, maria</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >en tu altar bendito</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >es prueba de amor</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que tengo contigo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >el mes de mayo termina</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >virgen maria</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que otro año volvamos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >con alegría</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >adiós maria, adiós</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >hasta otro año que viene</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que volvamos a obsequiarte</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >con rosas y con claveles</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y también con oraciones</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y con el santo rosario</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que es prueba de nuestro amor</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que a la virgen profesamos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y es que el rosario maria</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >a todos rezar mando</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >pro ser la oración más santa</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >para nuestra salvación</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >para todo el que reza</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >el rosario cada dia</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >pro premio recibirá</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >salud, paz y alegría</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<h1 align="left" style="text-align: left"><font color="#ff0000">
+<span style="font-size: 12.0pt; font-family: times new roman; ">
+Ama a tus padres</span></font></h1>
+<p class="msonormal" align="left" style="text-align: left">
+<span >a tus padres has de honrar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >como ellos hicieron contigo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >si no lo hicieras así</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >recibirás el castigo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >si a tus padres has querido</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >por cierto puedes tener</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que aunque parezca mentira,</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >tendrás tu buena vejez</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >nunca puedes olvidar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >lo que tus padres te dieron</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >te dieron amor y vida</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y un cariño verdadero</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >la familia está compuesta</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >por abuelos, padres e hijos,</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >lo que tu hagas con tus padres</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >tus padres harán contigo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >nuestra vida es una cinta</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que todo se va grabando</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >se graba todo lo bueno</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >también todo lo malo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >eslabones somos todos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >de una misma cadena</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >unas se van saliendo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >otras se unen a ella</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >con esto quiero deciros</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que aunque jóvenes seamos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >pensemos que con el tiempo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >también seremos ancianos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >no tratemos de olvidar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >lo que aquí estoy diciendo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >veréis que todo es verdad</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >de lo que digo y no miento</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >si alguna vez los perdierais</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >nunca trates de buscar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que amor como el de sus padres</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >no volverás a encontrar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<h1 align="left" style="text-align: left"><font color="#ff0000">
+<span style="font-size: 12.0pt; font-family: times new roman; ">
+Somos campesinos pero no ignorantes</span></font></h1>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que cansados estamos ya</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >los campesinos del campo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >de aguantar tanto desprecio</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >soportar tantos trabajos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >si no somos ignorantes</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >de torpes nunca lo fuimos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >¿por qué robáis el sudor</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >de todos los campesinos?</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >del campo todos tenéis</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >vuestras despensas repletas</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y a nosotros nos despachan</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >con unas cuantas pesetas</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >el dia que campesino</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >se no niegue a trabajar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >pasaremos todos hambre</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >como en la guerra mundial</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >esta poesía la dedico</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >al canalla estafador</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que vive todo a lo grande</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >pero de nuestro sudor</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<h1 align="left" style="text-align: left"><font color="#ff0000">
+<span style="font-size: 12.0pt; font-family: times new roman; ">
+La verdad de nuestra vida</span></font></h1>
+<p class="msonormal" align="left" style="text-align: left">
+<span >en un cementerio entré</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >mi corazón se partió</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >al contemplar con dolor</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >el final de nuestro ser</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >donde estáis fama y orgullo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >donde estáis tanto poder</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >donde están los ignorantes</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >porque aquí nada se ve</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >es un silencio absoluto</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que te causa admiración</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >hay corazones que duermen</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >con la esperanza de dios</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >adiós¡ rencores y orgullos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >adiós¡ maldad y placer</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >¿dónde está lo que creemos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que todos queremos ser?</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >al final quedamos todos </span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >con una misma medida</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que bien lo dispuso dios</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que bien lo propuso la vida</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que pase un año que dos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que pasen cuatro que seis</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >el final de nuestra vida</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >ya sabéis como es</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >ay necedad de la tierra¡</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >vanidad del que la vive</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >¿por qué té llenas de orgullo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >si para nada te sirve?</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >vive la vida tranquila</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >llena de amor y de paz</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >es lo único que te llevas</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >si te lo sabes ganar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >el vivir es un pesar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >por qué nos preocupa tanto</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >si morir es descansar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y vivir es un quebranto</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<h1 align="left" style="text-align: left"><font color="#ff0000">
+<span style="font-size: 12.0pt; font-family: times new roman; ">
+Campesinos olvidados</span></font></h1>
+<p class="msonormal" align="left" style="text-align: left">
+<span >no te humilles campesino</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >por trabajar en el campo,</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que tu trabajo es tan digno</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >como cualquier ciudadano</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >con tu sudor vas segando</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >esas espigas doradas</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que en pan se va a convertir</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >manjar de todas las almas</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >a ti que nadie te escucha</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >a ti que nadie te comprende</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que estás quemando tu vida</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >pro sustentar a la gente</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >ay¡ si todos comprendieran</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >tu trabajo y sacrificio</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >mejor pagado serías</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >pero estás en el olvido</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >sabeas que tu trabajo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >es tan limpio y transparente</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que no defraudas a nadie</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que solo arrugas tu frente</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >campesinos extremeños</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y de toda españa entera</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que cansados estáis ya</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >de tanto estrujar la tierra</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >trabajar, mucho trabajar,</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >sin reloj y sin horario</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >pero de ti se aprovecha</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >el canaya intermediario</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >de la tierra tu saliste</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >a la tierra has de volver</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que dios té de tanta gloria</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >como puedas merecer</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >esta poesía yo la he escrito </span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >con un profundo sentimiento</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >me sale del corazón</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >porque yo lo estoy viviendo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<h1 align="left" style="text-align: left"><font color="#ff0000">
+<span style="font-size: 12.0pt; font-family: times new roman; ">
+El cristo de mi pueblo</span></font></h1>
+<p class="msonormal" align="left" style="text-align: left">
+<span >en la alta extremadura</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >hay un pueblo muy bonito</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >se llama casas del monte</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >al que quiero y donde vivo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >aquí es donde yo nací</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >en este pueblo querido</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >aquí es donde celebramos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >la fiesta del santo cristo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >el cristo de la victoria</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >es el patrón de mi pueblo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >el que todos veneramos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y al que todos le queremos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >oh¡ cristo bendito</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >mi ser adorado</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >líbranos a todos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >de tanto pecado</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >oh¡ cristo bendito</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >de mi devoción</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >te pide mi pueblo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >tu gran protección</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >tu ere luz y guía</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >de aquel peregrino</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que el caminar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >busca su destino</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >muchos del pueblo partieron</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >buscando vida mejor</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >pero tu imagen bendita</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >se llevo en su corazón</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >por eso si están muy lejos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y no pudieran venir</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >en el dia de tu fiesta</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >todos se acuerdan de ti</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >todos cuando sentimos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >el fracaso e el dolor</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >con fe viva exclamamos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >para todos salvación</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >para todo el que murió</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >con la fe puesta en ti</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >por todos los que partieron</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >por los que estamos aquí</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >para mi españa querida</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >te pido con devoción</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >paz y prosperidad</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y para el pecador perdón.</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<h1 align="left" style="text-align: left"><font color="#ff0000">
+<span style="font-size: 12.0pt; font-family: times new roman; ">
+Las quejas del labrador</span></font></h1>
+<p class="msonormal" align="left" style="text-align: left">
+<span >campesino que&nbsp; trabajas</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >bajo la lluvia y el viento</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >cuanto trabajas en balde</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >como estás perdiendo el tiempo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >si vieseis que duro es</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >todo el año trabajando</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >sin saber si cogerás</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >el fruto de tu trabajo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >cuando a punto estaba ya</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >de recoger tu cosecha</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >vino la escarcha maldita</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y ha helado todas las siembras</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >ten paciencia campesino</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >tu vida fue siempre así</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >un trabajo de ilusiones</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >con muy poco porvenir</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >estas palabras que he escrito</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >de mi corazón salen</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >cuanto me duele en el alma</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que estés trabajando en balde</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<h1 align="left" style="text-align: left"><font color="#ff0000">
+<span style="font-size: 12.0pt; font-family: times new roman; ">
+Así es el olivo</span></font></h1>
+<p class="msonormal" align="left" style="text-align: left">
+<span >ya está el olivo en flor</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >como ramitos de azahar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >bendigamos este árbol</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >por toda la eternidad</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >el olivo es centenario</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >de muchas generaciones</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >para todo el que lo coge</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >le llena de bendiciones</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >es un fruto muy importante</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >el que nuestro olivo da</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >sirve para todo guiso</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y también para alumbrar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >en un rincón de la iglesia</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >hay un sitio muy sagrado</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >una luz de aceite alumbra</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >a jesús sacramentado</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >olivos queridos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >de nuestros pasados</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que en extremadura</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >aquí nos dejaron</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >para que nosotros</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >con mucha alegría</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >su fruto cojamos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >pan de cada dia</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >a todo extremeño</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >aquí yo les digo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que estemos contentos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >con nuestros olivos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >es oro de españa</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y de nuestra región</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >para extremadura</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >un gran galardón</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >en esta poesía</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >a todos les digo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que ensalcemos siempre</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >a nuestros olivos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >por eso todos juntos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >hoy vamos a festejar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >en la alta extremadura</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >la fiesta del olivar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<h1 align="left" style="text-align: left"><font color="#ff0000">
+<span style="font-size: 12.0pt; font-family: times new roman; ">
+Cristo de la victoria</span></font></h1>
+<p class="msonormal" align="left" style="text-align: left">
+<span >el catorce de septiembre</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >nuestra fiesta celebramos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >en honor del santo cristo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que nos une como hermanos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >es un dia inmemorable</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que muchos padres dejaron</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y nosotros le cogimos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >con todo amor de cristianos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >yo te pido jesús mío</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >queme des entendimiento</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >para poderme expresar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >lo que en este dia yo siento</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >repican campanas todas</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >vuestros sonidos al viento</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que va a recorrer las calles</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >las calles de nuestro pueblo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >este pueblo que te adora</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >con un amor infinito</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y en sus labios lleva siempre</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >tu nombre cristo bendito</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >cristo de la victoria</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >dulce amor de los amores</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >tu pueblo casas del monte</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >nunca, nunca lo abandones</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >para todo el que murió</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que los tengas en tu gloria</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y por nosotros velar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >oh¡ cristo de la victoria</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<h1 align="left" style="text-align: left"><font color="#ff0000">
+<span style="font-size: 12.0pt; font-family: times new roman; ">
+La resta del campesino</span></font></h1>
+<p class="msonormal" align="left" style="text-align: left">
+<span >cuando sale el campesino</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >de mañana a trabajar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >andando por el camino</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >sus cuentas empieza a echar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >si nos pinta las patatas</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que comer tenemos ya</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y si el cerdito se engorda</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >tendremos donde tirar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y si pare la cochina</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que preñá yo creo que está</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >con solo quince que traiga</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >sacamos un capital</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >a cien reales cauno</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >supone que valgan ma</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >hay que contento me pongo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >de sumar y de sumar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >¿y de restar no te acuerdas?</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >pues ahora vamos a restar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >en vez de parir los quince</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >se quedó por la mitad</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >de la mitad ya se ha muerto</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >la rabica y la tostá</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >la de las patas galanas</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >la pinta y la colorá</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >no eches las cuentas tan largas</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >por si tienes que restar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >mejor es echarlas cortas</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y así las podrás sumar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >estos renglones que leen</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >con muchas faltas quizás</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >pero aquí va toda escrita</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >nuestra triste realidad</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >la verdad del campesino</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que aquí se quiere expresar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >por echar cuentas al aire</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >siempre le toca restar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<h1 align="left" style="text-align: left"><font color="#ff0000">
+<span style="font-size: 12.0pt; font-family: times new roman; ">
+Así es mi pueblo</span></font></h1>
+<p class="msonormal" align="left" style="text-align: left">
+<span >esta poesía que he escrito</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y les voy a recitar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >está sacada a mi pueblo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >con un amor sin igual</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >allá arriba en aquel monte</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >al lado de una garganta</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >allí, se encuentra mi pueblo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >lleno de casitas blancas</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >casas del monte se llama</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >el pueblo que yo les digo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >tiene árboles frutales</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >fresas, ganados y olivos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >tiene dos grandes caudales</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >de aguas puras y cristalinas</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que nacen allí en la sierra</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >en medio de una colina</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y en la plaza está la iglesia</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >con una torre muy alta</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que al toque de la oración</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >a todo el pueblo nos llama</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >es un pueblo muy bonito</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >de gentes trabajadoras</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >de hormiguitas portadoras</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que unas viene y otras van</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >desde que despunta el dia</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >hasta la puesta de sol</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >estas son todas las horas</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que trabaja el labrador</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >oh lucerito del alba</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que sales cuando yo salgo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >al amanecer el dia</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >en busca de mi trabajo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >labrador tu que trabajas</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >afanoso&nbsp; y tan valiente</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >has de ganarte tu pan</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >con el sudor de tu frente</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >bajo los días tan fríos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >bajo el sol abrasador</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >¿cómo puedes aguantar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >buen honrado labrador?</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >trabajas mucho trabajas</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >sin saber a donde vas</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >unas veces sales bien</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >otras veces sales mal</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >siempre mirando al cielo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >si no llueve, porque no llueve</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >si llovió porque llovió</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >si las heladas cayeron</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y la cosecha se llevó</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >este trabajar tan duro</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >de ilusiones está lleno</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >pero al final todo acaba</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >en cuentas de la lechera</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >aunque no tengan cultura</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >pero si sabes amar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >con un corazón muy noble</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y un cariño de verdad</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >de su trabajo nos viene</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >nuestro pan de cada dia</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y ese vino que bebemos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que nos llena de alegría</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >dios también nos quiso tanto</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que de nosotros cogió</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >pan y vino fruto nuestro</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >para su consagración</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >como hormigas rastrojeras</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que unas viene y otras van</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >así es la gente señores</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >de mi querido lugar</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >labrador tu que trabajas</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >en el campo muy ufano</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >pídele a dios que bendiga</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >el fruto de tu trabajo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >para que vuestra semilla</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que en el surco vas echando</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >con tu trabajo y sudor</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >se vaya multiplicando</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >yo también soy campesina</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >de mis padres aprendí</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >aquí yo estoy trabajando</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y así yo quiero seguir</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >yo también le pido a dios</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >con todo mi corazón</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que bendiga nuestros campos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >porque sin él ¿qué hago yo?</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >aquí les cuento la vida</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que los del campo tenemos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >para saberla hay que vivirla</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >como ya la estoy viviendo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >perdonen lo que aquí escribo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >si alguna falta tuviera</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >pues no soy una estudiante</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >soy campesina extremeña</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >de haber nacido yo así</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >con mucho orgullo lo digo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >que nuestro trabajo sea</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >honrado y bien avenido</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >alicia sánchez me llamo</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >en este pueblo nací</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >aquí yo estoy trabajando</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y aquí quisiera morir</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >esta poesía la dedico</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >a mi pueblo todo entero</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >a todos los campesinos</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >y a todos los extremeños</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span></p>
+<p class="msonormal" align="left" style="text-align: left">
+<span >&nbsp;</span>&nbsp;</p>  
+             </section>
+            
+            
+            
+            
+          </div>
+        </article>
+    
+    
+    
+    
+
+    <!-- CESARE DI PUCCI -->
+    <article class="card">
+      <h2>Cesare di Pucci</h2>
+      <span class="subtitle">Pintor, escultor y músico</span>
+      <p><strong>Cesare di Pucci</strong> (Cagliaritano) nace en Cagliari (Isla de Cerdeña) el 8 de enero de 1938. Es un excelente pintor que nos sorprende con un nuevo «Puntillismo Expresionista» (<em>Puntexpresionismo</em>), transformando en sus manos y en su espíritu la herencia espléndida de la cultura italiana y el castizo impacto de la realidad española.</p>
+      <p>Pero sobre su inquietante pintura destaca especialmente la calidad misteriosa de su obra escultórica. Di Pucci es un arrebatado y apasionado escultor. Su escultura <em>«SER o no SER»</em> parece decirnos: ¿Qué morirá conmigo cuando yo muera? Tan dramáticas como esta son sus esculturas <em>«Desdoblamiento de...»</em> o la de <em>Hiroshima</em>.</p>
+      <p>Sus obras son estados de ánimo y momentos emocionales. Desde hace varios años reside y vive en Casas del Monte.</p>
+
+      <div class="gallery">
+        <figure>
+          <img src="artistas_archivos/image003.jpg" alt="Serie incompleta de los 5 sentidos en mármol" loading="lazy">
+          <figcaption>Serie incompleta de los 5 sentidos, mármol. Año 2000</figcaption>
+        </figure>
+        <figure>
+          <img src="artistas_archivos/image005.jpg" alt="Escultura SER O NO SER en granito" loading="lazy">
+          <figcaption>«SER O NO SER», esculpido en granito</figcaption>
+        </figure>
+        <figure>
+          <img src="artistas_archivos/image007.jpg" alt="Cuadro Mediterráneo técnica mixta" loading="lazy">
+          <figcaption>«Mediterráneo», técnica mixta (arte ruvida) 60×50 cm. 1991</figcaption>
+        </figure>
+        <figure>
+          <img src="artistas_archivos/image010.jpg" alt="Elefante esculpido junto a la piscina" loading="lazy">
+          <figcaption>Elefante esculpido en el 2000, situado junto a la piscina</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- LUIS MIGUEL BAUTISTA CERVIGÓN -->
+    <article class="card">
+      <h2>Luis Miguel Bautista Cervigón</h2>
+      <span class="subtitle">Marroquinería y percusión artesanal</span>
+      <p>Trabaja el cuero, del que extrae útiles como bolsos, pitilleras o cinturones, además de elaborar complementos como pulseras y collares.</p>
+      <p>Otra de sus facetas es la creación de <em>jambés</em>, instrumento de percusión de origen africano al que se ha aficionado la juventud de manera espectacular.</p>
+
+      <div class="gallery">
+        <figure>
+          <img src="artistas_archivos/image012.jpg" alt="Jambé artesanal" loading="lazy">
+          <figcaption>Jambé artesanal</figcaption>
+        </figure>
+        <figure>
+          <img src="artistas_archivos/image014.jpg" alt="Bolsos y cinturón de cuero" loading="lazy">
+          <figcaption>Bolsos y cinturón elaborados en cuero</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- ASOCIACIÓN DE MUJERES VICTORIA -->
+    <article class="card">
+      <h2>Asociación de Mujeres Victoria</h2>
+      <span class="subtitle">Grupo folklórico y coro tradicional</span>
+      <p>Esta asociación posee un grupo folklórico y coro. Cuentan con un repertorio tradicional de jotas extremeñas y, además, el coro interpreta la misa extremeña.</p>
+
+      <div class="gallery single">
+        <figure>
+          <img src="artistas_archivos/image017.jpg" alt="Grupo folklórico Asociación de Mujeres Victoria" loading="lazy">
+          <figcaption>Grupo folklórico de la Asociación de Mujeres Victoria, ataviados con el traje típico de la zona</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- FRANCISCO GARCÍA GARCÍA -->
+    <article class="card">
+      <h2>Francisco García García</h2>
+      <span class="subtitle">Talla y carpintería artesanal en madera</span>
+      <p>Francisco trabaja la madera, dando forma a muebles, bustos, útiles de cocina y todo tipo de piezas artesanales.</p>
+
+      <div class="gallery">
+        <figure>
+          <img src="artistas_archivos/image019.jpg" alt="Trabajo en madera: escalera" loading="lazy">
+          <figcaption>Trabajo artesanal en madera</figcaption>
+        </figure>
+        <figure>
+          <img src="artistas_archivos/image021.jpg" alt="Trabajo en madera: sillas" loading="lazy">
+          <figcaption>Mobiliario artesanal en madera</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- FRANCISCO MIGUEL HERNÁNDEZ ALONSO -->
+    <article class="card">
+      <h2>Francisco Miguel Hernández Alonso</h2>
+      <span class="subtitle">Retratista y pintor</span>
+      <p>Retratista que plasma en el lienzo y en el papel con intenso realismo los rostros de las personas que así lo deseen. Esta faceta le permite ganarse la vida, pero también realiza obra pictórica libre; podemos observar algunas de sus obras en el Bar Pájaro.</p>
+    </article>
+
+    <!-- QUESOS EL CHOZO EXTREMEÑO -->
+    <article class="card">
+      <h2>Quesos El Chozo Extremeño</h2>
+      <span class="subtitle">Quesería artesanal de leche de oveja</span>
+      <p>Quesería artesanal llevada por el matrimonio formado por Bartolomé Gil y Montserrat Sotoca, quienes elaboran quesos a base de leche de oveja. Controlan el proceso de elaboración desde el principio, ya que el rebaño de ovejas del que obtienen la leche también es de su propiedad.</p>
+
+      <div class="gallery">
+        <figure>
+          <img src="artistas_archivos/image018.png" alt="Variedades de Quesos El Chozo Extremeño" loading="lazy">
+          <figcaption>Quesos en aceite, con pimentón, curado y semicurado</figcaption>
+        </figure>
+        <figure>
+          <img src="artistas_archivos/image026.jpg" alt="Elaboración artesanal del queso en cincho" loading="lazy">
+          <figcaption>Elaboración artesanal del queso</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- DULCES MARY -->
+    <article class="card">
+      <h2>Dulces Mary</h2>
+      <span class="subtitle">Repostería tradicional y panadería</span>
+      <p>Elaboran dulces típicos de la zona como bollos, mantecados, perrunillas y hornazos, además del pan diario.</p>
+
+      <div class="gallery">
+        <figure>
+          <img src="artistas_archivos/image029.jpg" alt="Hornazos tradicionales" loading="lazy">
+          <figcaption>Hornazos tradicionales</figcaption>
+        </figure>
+        <figure>
+          <img src="artistas_archivos/image031.jpg" alt="Bollos típicos en cesto" loading="lazy">
+          <figcaption>Bollos típicos recién hechos</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- AULAGA FOLK -->
+    <article class="card">
+      <h2>Aulaga Folk</h2>
+      <span class="subtitle">Música tradicional de Extremadura y Castilla y León</span>
+      <p>Aulaga es una asociación que reúne en su repertorio musical la tradición de dos comunidades autónomas: Castilla y León y Extremadura. Está compuesto por canciones tradicionales del sur de Castilla y León —con el que existe un estrecho vínculo tanto por proximidad geográfica como porque buena parte de los habitantes de Casas del Monte proviene del sur de Salamanca— junto con las raíces extremeñas del municipio, logrando una simbiosis entre ambas culturas.</p>
+    </article>
+
+   
+
   </main>
+
 </body>
 </html>
