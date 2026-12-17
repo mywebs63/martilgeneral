@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Directorio de Empresas y Servicios</title>
+  <style>
+    :root {
+      --bg-page: #ffffcc;
+      --bg-card: #ffffff;
+      --text-main: #1f1f1f;
+      --text-detail: #800000;
+      --border-soft: #e0dc9c;
+
+      /* Colores originales por categoría */
+      --cat-alimentarias: #008000;
+      --cat-comercio: #cc00cc;
+      --cat-bares: #0000ff;
+      --cat-construccion: #ff0000;
+      --cat-talleres: #808000;
+      --cat-servicios: #003399;
+      --cat-ingenieria: #ff8000;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 2rem 1rem;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Book Antiqua", "Palatino Linotype", Palatino, "Times New Roman", serif;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      letter-spacing: 0.08em;
+      margin: 0;
+      text-transform: uppercase;
+      color: #4a3500;
+    }
+
+    /* Índice de categorías */
+    nav.categorias {
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    nav.categorias ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.65rem 1.5rem;
+    }
+
+    nav.categorias a {
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    nav.categorias a:hover {
+      text-decoration: underline;
+    }
+
+    /* Secciones */
+    section.categoria {
+      margin-bottom: 3rem;
+    }
+
+    section.categoria h2 {
+      text-align: center;
+      font-size: 1.65rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid currentColor;
+    }
+
+    .lista-empresas {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    article.empresa {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-left: 5px solid currentColor;
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+
+    article.empresa h3 {
+      margin: 0 0 0.4rem 0;
+      font-size: 1.2rem;
+    }
+
+    article.empresa ul {
+      margin: 0;
+      padding-left: 1.25rem;
+      color: var(--text-detail);
+    }
+
+    article.empresa li {
+      margin-bottom: 0.25rem;
+    }
+
+    article.empresa a[href^="tel:"] {
+      color: var(--text-detail);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    article.empresa a[href^="tel:"]:hover {
+      text-decoration: underline;
+    }
+
+    .galeria {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+    }
+
+    .galeria img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+      border: 1px solid #ddd;
+      object-fit: cover;
+    }
+
+    /* Clases de color por categoría */
+    .c-alimentarias { color: var(--cat-alimentarias); }
+    .c-comercio     { color: var(--cat-comercio); }
+    .c-bares        { color: var(--cat-bares); }
+    .c-construccion { color: var(--cat-construccion); }
+    .c-talleres     { color: var(--cat-talleres); }
+    .c-servicios    { color: var(--cat-servicios); }
+    .c-ingenieria   { color: var(--cat-ingenieria); }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Empresas</h1>
+    </header>
+
+    <nav class="categorias" aria-label="Categorías de empresas">
+      <ul>
+        <li><a class="c-alimentarias" href="#industrias-alimentarias">Industrias alimentarias</a></li>
+        <li><a class="c-comercio" href="#comercio-minorista">Comercio minorista</a></li>
+        <li><a class="c-bares" href="#bares-terrazas">Bares y terrazas de verano</a></li>
+        <li><a class="c-construccion" href="#construccion">Construcción</a></li>
+        <li><a class="c-talleres" href="#talleres">Talleres</a></li>
+        <li><a class="c-servicios" href="#servicios">Servicios</a></li>
+        <li><a class="c-ingenieria" href="#ingenierias">Ingenierías</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <!-- INDUSTRIAS ALIMENTARIAS -->
+      <section id="industrias-alimentarias" class="categoria c-alimentarias">
+            <br><br><br>
+        <h2>Industrias alimentarias</h2>
+        <div class="lista-empresas">
+
+          <article class="empresa">
+            <h3>Comaro S.A.</h3>
+            <ul>
+              <li>Aderezo de aceitunas.</li>
+              <li><a href="tel:927179031">927179031</a></li>
+            </ul>
+          </article>
+
+          <article class="empresa">
+            <h3>Quesos El Chozo Extremeño</h3>
+            <ul>
+              <li>Queso artesano de leche de oveja pura.</li>
+              <li><a href="tel:927179242">927179242</a></li>
+            </ul>
+          </article>
+
+          <article class="empresa">
+            <h3>Dulces caseros y pan "artesano" Mary</h3>
+            <ul>
+              <li>Productos artesanos de dulcería y panadería: pan, perrunillas, mantecados, hornazos, bollos, magdalenas...</li>
+              <li><a href="tel:927179055">927179055</a> — Traseras de la Plaza de España</li>
+            </ul>
+            <div class="galeria">
+              <img src="images/bollos_en_cesto.jpg" alt="Bollos en cesto" width="153" height="153">
+              <img src="images/hornazos.jpg" alt="Hornazos" width="157" height="108">
+            </div>
+          </article>
+
+          <article class="empresa">
+            <h3>Panadería Yayo</h3>
+            <ul>
+              <li>Pan de horno de leña. Especialistas en repostería extremeña: perrunillas, mantecados, hornazos y bollos de leche.</li>
+              <li><a href="tel:927179044">927179044</a> — Calle Caballero 9</li>
+            </ul>
+          </article>
+
+          <article class="empresa">
+            <h3>Cooperativa San Marcos.</h3>
+            <ul>
+              <li>Venta al por mayor y al detalle de frutas de alta montaña: cerezas, fresas, brevas, ciruelas, melocotones...</li>
+              <li><a href="tel:927179035">927179035</a> — Avenida del Ambroz</li>
+            </ul>
+            <div class="galeria">
+              <img src="images/cooperativa_aerea.jpg" alt="Vista aérea Cooperativa San Marcos" width="379" height="183">
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- COMERCIO MINORISTA -->
+      <section id="comercio-minorista" class="categoria c-comercio">
+            <br><br><br>
+        <h2>Comercio minorista.</h2>
+        <div class="lista-empresas">
+
+          <article class="empresa">
+            <h3>Alimentación Vitaliano Mártil.</h3>
+            <ul>
+              <li>Plaza de los Morales y Avenida del Ambroz.</li>
+              <li><a href="tel:927179036">927179036</a>.</li>
+            </ul>
+            <div class="galeria">
+              <img src="images/comercio_de_viti.jpg" alt="Alimentación Vitaliano Mártil" width="150" height="195">
+            </div>
+          </article>
+
+          <article class="empresa">
+            <h3>Autoservicio Hermanos Rojo.</h3>
+            <ul>
+              <li>Gabriel y Galán 26.</li>
+              <li><a href="tel:927179076">927179076</a></li>
+            </ul>
+          </article>
+
+          <article class="empresa">
+            <h3>Tere.</h3>
+            <ul>
+              <li>Tienda de ropa, mercería.</li>
+            </ul>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- BARES, TERRAZAS Y RESTAURACIÓN -->
+      <section id="bares-terrazas" class="categoria c-bares">
+            <br><br><br>
+        <h2>Bares, terrazas y restauración</h2>
+        <div class="lista-empresas">
+
+          <article class="empresa">
+            <h3>Bar Manolo.</h3>
+            <ul>
+              <li>Bar: pinchos al mediodía, estanco, administración de lotería.</li>
+              <li><a href="tel:927179071">927179071</a></li>
+            </ul>
+          </article>
+
+          <article class="empresa">
+            <h3>Bar Pájaro</h3>
+            <ul>
+              <li>Bar cafetería, pinchos al mediodía con la consumición.</li>
+            </ul>
+          </article>
+
+          <article class="empresa">
+            <h3>Bar la Amistad</h3>
+            <ul>
+              <li>Bar cafetería, pinchos al mediodía con la consumición.</li>
+              <li><a href="tel:927179070">927179070</a></li>
+            </ul>
+          </article>
+
+          <article class="empresa">
+            <h3>Disco pub TINVI</h3>
+            <ul>
+              <li>Cafetería, bar de copas, pinchos al mediodía con la consumición. Terraza en verano.</li>
+              <li><a href="tel:927179131">927179131</a></li>
+            </ul>
+          </article>
+
+          <article class="empresa">
+            <h3>Mesón el Pontón</h3>
+            <ul>
+              <li>Chiringuito de verano, especialidad en carne a la brasa. Vistas a la piscina natural.</li>
+              <li><a href="tel:927179023">927179023</a></li>
+            </ul>
+            <div class="galeria">
+              <img src="images/meson_ponton.jpg" alt="Mesón el Pontón" width="196" height="180">
+            </div>
+          </article>
+
+          <article class="empresa">
+            <h3>Chiringuito El Alguacil</h3>
+            <ul>
+              <li>Carne a la brasa, pollos asados. Junto a la piscina natural.</li>
+              <li><a href="tel:927179021">927179021</a></li>
+            </ul>
+            <div class="galeria">
+              <img src="images/piscina_chirirnguito_aguacil.jpg" alt="Piscina natural junto a Chiringuito El Alguacil" width="294" height="196">
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- CONSTRUCCIÓN -->
+      <section id="construccion" class="categoria c-construccion">
+            <br><br><br>
+        <h2>Construcción</h2>
+        <div class="lista-empresas">
+
+          <article class="empresa">
+            <h3>Excavaciones Nico</h3>
+            <ul>
+              <li>Especialidad en excavaciones a martillo.</li>
+              <li><a href="tel:927179090">927179090</a></li>
+            </ul>
+          </article>
+
+          <article class="empresa">
+            <h3>Obras Granado S.L.</h3>
+            <ul>
+              <li>Construcción, especialidad en restauraciones.</li>
+              <li><a href="tel:927179166">927179166</a></li>
+            </ul>
+          </article>
+
+          <article class="empresa">
+            <h3>Construcciones Hijos de José Granado S.L.</h3>
+            <ul>
+              <li>Construcción en general.</li>
+              <li><a href="tel:927179093">927179093</a></li>
+            </ul>
+          </article>
+
+          <article class="empresa">
+            <h3>Jesús Granado Hernández.</h3>
+            <ul>
+              <li>Construcción</li>
+            </ul>
+          </article>
+
+          <article class="empresa">
+            <h3>Eco-Granado, S.L.</h3>
+            <ul>
+              <li>Construcción y restauración de todo tipo de edificaciones.</li>
+              <li><a href="tel:927179009">927179009</a> — Carretera de Segura.</li>
+            </ul>
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- TALLERES -->
+      <section id="talleres" class="categoria c-talleres">
+      <br><br><br>
+        <h2>Talleres</h2>
+        <div class="lista-empresas">
+
+          <article class="empresa">
+            <h3>Fontanería Gómez.</h3>
+            <ul>
+              <li>Instalación de agua, gas y calefacción.</li>
+              <li><a href="tel:927179048">927179048</a> - <a href="tel:610952009">610952009</a></li>
+            </ul>
+          </article>
+
+          <article class="empresa">
+            <h3>Talleres Plaza.</h3>
+            <ul>
+              <li>Mecánica en general.</li>
+              <li><a href="tel:927179243">927179243</a></li>
+            </ul>
+          </article>
+
+          <article class="empresa">
+            <h3>Cerrajería Emilio García.</h3>
+            <ul>
+              <!-- Completar datos restantes aquí -->
+            </ul>
+          </article>
+
+        </div>
+      </section>
+
+    
+  
+
+ 
+  </div>
+
+
+
+
+
+
+
+  
+    <style>
+        :root {
+            --primary: #003399;
+            --primary-light: #e8f0fe;
+            --secondary: #e65100;
+            --secondary-light: #fff3e0;
+            --text-dark: #1f2937;
+            --text-muted: #4b5563;
+            --bg-body: #f3f4f6;
+            --bg-card: #ffffff;
+            --border-color: #e5e7eb;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Cabecera y Navegación */
+        header {
+            background-color: var(--bg-card);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem;
+        }
+
+        .header-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        nav {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        nav a.nav-servicios {
+            background-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        nav a.nav-ingenieria {
+            background-color: var(--secondary-light);
+            color: var(--secondary);
+        }
+
+        nav a:active {
+            transform: scale(0.96);
+        }
+
+        /* Contenedor Principal */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.5rem 1rem 3rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .title-servicios {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .title-ingenieria {
+            color: var(--secondary);
+            border-color: var(--secondary);
+        }
+
+        /* Cuadrícula Responsive (Mobile-First) */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        /* Tarjetas de Empresa */
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-img-wrapper {
+            width: 100%;
+            height: 190px;
+            background-color: #e5e7eb;
+            overflow: hidden;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-body {
+            padding: 1.25rem;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .card.ingenieria .card-title {
+            color: var(--secondary);
+        }
+
+        .card-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-address {
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            background: #f9fafb;
+            padding: 0.4rem 0.65rem;
+            border-radius: 6px;
+            display: inline-block;
+            margin-top: 0.25rem;
+        }
+
+        /* Botones de Acción (Teléfonos y Web) */
+        .card-actions {
+            padding: 0.85rem 1.25rem;
+            background-color: #f9fafb;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            padding: 0.5rem 0.85rem;
+            border-radius: 8px;
+            flex: 1 1 auto;
+            text-align: center;
+            transition: background-color 0.2s;
+        }
+
+        .btn-phone {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-phone:hover {
+            background-color: #002266;
+        }
+
+        .card.ingenieria .btn-phone {
+            background-color: var(--secondary);
+        }
+
+        .card.ingenieria .btn-phone:hover {
+            background-color: #bf360c;
+        }
+
+        .btn-web {
+            background-color: #10b981;
+            color: #ffffff;
+        }
+
+        .btn-web:hover {
+            background-color: #059669;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+            background: var(--bg-card);
+        }
+
+        /* Adaptación a Tablets y Escritorio */
+        @media (min-width: 640px) {
+            .header-container {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 960px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+ 
+        <!-- SECCIÓN: SERVICIOS -->
+        <section id="servicios">
+            <h2 class="section-title title-servicios">Servicios</h2>
+            
+            <div class="grid">
+                <!-- Empresa 1 -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3 class="card-title">Atención y asistencia pedagógica</h3>
+                        <p class="card-desc">Educación especial y orientación. Atención individualizada, orientación familiar y cursos de formación.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="tel:927479305" class="btn btn-phone">📞 927 479 305</a>
+                        <a href="tel:677693754" class="btn btn-phone">📱 677 693 754</a>
+                    </div>
+                </article>
+
+                <!-- Empresa 2 -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3 class="card-title">Aeróbic</h3>
+                        <p class="card-desc">Monitora de aeróbic: gimnasia de mantenimiento.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="tel:630683835" class="btn btn-phone">📱 630 683 835</a>
+                    </div>
+                </article>
+
+                <!-- Empresa 3 -->
+                <article class="card">
+                    <div class="card-img-wrapper">
+                        <img src="images/charanga_faustino.jpg" alt="Charanga Faustino García" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Faustino García</h3>
+                        <p class="card-desc">Charanga amenizadora de fiestas.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="tel:927179184" class="btn btn-phone">📞 927 179 184</a>
+                    </div>
+                </article>
+
+                <!-- Empresa 4 -->
+                <article class="card">
+                    <div class="card-img-wrapper">
+                        <img src="images/genaro.jpg" alt="Autocares Bueno Blanco" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Autocares Bueno Blanco</h3>
+                        <p class="card-desc">Transporte de viajeros en microbús.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="tel:927179073" class="btn btn-phone">📞 927 179 073</a>
+                        <a href="tel:927179117" class="btn btn-phone">📞 927 179 117</a>
+                    </div>
+                </article>
+
+                <!-- Empresa 5 -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3 class="card-title">Taxi Bueno</h3>
+                        <p class="card-desc">Servicio de taxi de ocho plazas.</p>
+                    </div>
+                </article>
+
+                <!-- Empresa 6 -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3 class="card-title">Orquesta Iceberg</h3>
+                        <p class="card-desc">Espectáculos musicales y animación de eventos.</p>
+                    </div>
+                </article>
+
+                <!-- Empresa 7 -->
+                <article class="card">
+                    <div class="card-img-wrapper">
+                        <a href="https://martilgeneral.pages.dev/" target="_blank" rel="noopener noreferrer">
+                            <img src="Martilweb.jpg" alt="Muebles y Electrodomésticos Mártil SLL" loading="lazy">
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Muebles y Electrodomésticos Mártil SLL</h3>
+                        <p class="card-desc">Equipamiento para el hogar, mobiliario y electrodomésticos.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://martilgeneral.pages.dev/" target="_blank" rel="noopener noreferrer" class="btn btn-web">🌐 Visitar Web</a>
+                        <a href="tel:927179104" class="btn btn-phone">📞 927 179 104</a>
+                    </div>
+                </article>
+
+                <!-- Empresa 8 -->
+                <article class="card">
+                    <div class="card-img-wrapper">
+                        <img src="images/armando.jpg" alt="Orquesta Tijuana" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Orquesta Tijuana</h3>
+                        <p class="card-desc">Sonido 10.000 W, monitores 2.000 W, luces y efectos 60.000 W.</p>
+                    </div>
+                </article>
+
+                <!-- Empresa 9 -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3 class="card-title">Taxi Leo</h3>
+                        <p class="card-desc">Servicio de taxi de cuatro plazas.</p>
+                    </div>
+                </article>
+
+                <!-- Empresa 10 -->
+                <article class="card">
+                    <div class="card-body">
+                        <h3 class="card-title">Farmacia Antonio Hernández</h3>
+                        <p class="card-desc">Atención farmacéutica y productos de salud.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+
+        <!-- SECCIÓN: INGENIERÍA Y SECTOR AGRARIO -->
+        <section id="ingenieria">
+           <section id="ingenierias" class="categoria c-ingenierias">
+        <h2>ingenierías</h2>
+        <div class="lista-empresas">
+                <!-- Empresa 11 -->
+                <article class="card ingenieria">
+                    <div class="card-body">
+                        <h3 class="card-title">Iluminado Bueno Lorente</h3>
+                        <p class="card-desc">Memorias, estudios de impacto ambiental, proyectos y direcciones de obra, para particulares, empresas y ayuntamientos. Trámite y seguimiento de subvenciones.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="tel:927179152" class="btn btn-phone">📞 927 179 152</a>
+                        <a href="tel:608003341" class="btn btn-phone">📱 608 003 341</a>
+                    </div>
+                </article>
+
+                <!-- Empresa 12 -->
+                <article class="card ingenieria">
+                    <div class="card-body">
+                        <h3 class="card-title">Eco-Restauraciones, S.L.</h3>
+                        <p class="card-desc">Repoblaciones forestales, restauraciones medioambientales, tratamientos selvícolas, parques y jardines.</p>
+                        <div class="card-address">📍 Carretera de Segura</div>
+                    </div>
+                    <div class="card-actions">
+                        <a href="tel:927179009" class="btn btn-phone">📞 927 179 009</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Directorio local de empresas y servicios</p>
+    </footer>
+
+</body>
+</html>
+
+
+
+
+
+
+
